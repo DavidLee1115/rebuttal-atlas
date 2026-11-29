@@ -30,7 +30,7 @@ const STRATEGY_LABELS_EN: Record<string, string> = {
   none_visible: "No Clear Revision Lever",
 };
 
-type TabId = "overview" | "yoy" | "concerns" | "playbook" | "explorer";
+type TabId = "overview" | "calculator" | "yoy" | "concerns" | "playbook" | "explorer";
 type YearScope = "ALL" | "2025" | "2024";
 
 export default function App() {
@@ -42,6 +42,11 @@ export default function App() {
   const [loadingYear, setLoadingYear] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  // Interactive Survival Calculator state
+  const [calcScores, setCalcScores] = useState("5, 5, 6, 6");
+  const [calcDomain, setCalcDomain] = useState("LLM & Alignment");
+  const [calcConcern, setCalcConcern] = useState("weak_or_missing_baselines");
 
   // Explorer filters
   const [query, setQuery] = useState("");
@@ -168,8 +173,37 @@ export default function App() {
   const y24 = overview.by_year?.["2024"];
   const y25 = overview.by_year?.["2025"];
 
+  const lookupScoreRate = (avg: number, slice: AtlasSlice): number => {
+    const rounded = (Math.round(avg * 2) / 2).toFixed(1);
+    const exact = slice.score_curve.find((b) => b.bucket === rounded);
+    if (exact) return exact.accept_rate;
+    if (avg <= 3.0) return 0.0;
+    if (avg >= 8.0) return 98.0;
+    return slice.stats.accept_rate;
+  };
+
+  const parsedCalcScores = calcScores
+    .split(/[\s,，;]+/)
+    .map((s) => Number(s.trim()))
+    .filter((n) => Number.isFinite(n) && n >= 1 && n <= 10);
+  const calcAvg = parsedCalcScores.length > 0 ? parsedCalcScores.reduce((a, b) => a + b, 0) / parsedCalcScores.length : 5.5;
+  const calcAvgPlus1 = parsedCalcScores.length > 0 ? (parsedCalcScores.reduce((a, b) => a + b, 0) + 1) / parsedCalcScores.length : 5.75;
+  const calcAvgPlus2 = parsedCalcScores.length > 0 ? (parsedCalcScores.reduce((a, b) => a + b, 0) + 2) / parsedCalcScores.length : 6.0;
+
   return (
     <div className="page">
+      <nav className="eco-bar" aria-label="Open Data Series">
+        <span style={{ fontWeight: 700, fontFamily: "var(--font-mono)", fontSize: 11.5 }}>
+          OPEN DATA SERIES
+        </span>
+        <div className="eco-links">
+          <a href="https://davidlee1115.github.io/rebuttal-atlas/" className="current">RebuttalAtlas (18.5k ICLR)</a>
+          <a href="https://davidlee1115.github.io/price-radar/">PriceRadar (231 SaaS)</a>
+          <a href="https://davidlee1115.github.io/privacy-radar/">PrivacyRadar (216 Audits)</a>
+          <a href="https://github.com/DavidLee1115/indie-atlas" target="_blank" rel="noreferrer">Indie Atlas (3.8k)</a>
+        </div>
+      </nav>
+
       <header className="masthead">
         <div>
           <div className="kicker">
@@ -247,6 +281,9 @@ export default function App() {
         <button className={tab === "overview" ? "active" : ""} onClick={() => setTab("overview")}>
           {tx("分數曲線與領域總覽", "Score Curve & Domains")}
         </button>
+        <button className={tab === "calculator" ? "active" : ""} onClick={() => setTab("calculator")}>
+          {tx("✦ 翻盤機率計算器", "✦ Survival Calculator")}
+        </button>
         {hasYoY && (
           <button className={tab === "yoy" ? "active" : ""} onClick={() => setTab("yoy")}>
             {tx("2024 vs. 2025 跨年劇變", "2024 vs. 2025 YoY Shift")}
@@ -292,7 +329,7 @@ export default function App() {
 
           <div className="section-card">
             <h2 className="section-title">{tx("研究子領域錄取與邊緣存活對照", "Acceptance & Borderline Survival by Domain")}</h2>
-            <table className="data-table">
+            <div className="table-wrap"><table className="data-table">
               <thead>
                 <tr>
                   <th>{tx("研究領域", "Domain")}</th>
@@ -319,13 +356,145 @@ export default function App() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
         </>
       )}
 
+      {tab === "calculator" && (() => {
+        const baseRate = lookupScoreRate(calcAvg, activeSlice);
+        const plus1Rate = lookupScoreRate(calcAvgPlus1, activeSlice);
+        const plus2Rate = lookupScoreRate(calcAvgPlus2, activeSlice);
+        const domObj = activeSlice.domains.find((d) => d.domain === calcDomain);
+        const conObj = activeSlice.concerns.find((c) => c.tag === calcConcern);
+        return (
+          <div className="section-card">
+            <h2 className="section-title">
+              {tx("ICLR 翻盤機率實證計算器（純前端離線運算）", "ICLR Rebuttal Survival Calculator (18,593 Real Papers)")}
+            </h2>
+            <p className="section-desc">
+              {tx(
+                "輸入你目前的評審分數、所屬子領域與最核心的負評類型，立即估算歷史上岸機率，並模擬在 Rebuttal 把一位評審拉高 1–2 分後的勝率躍升。",
+                "Enter your current reviewer scores, domain, and main critique to benchmark your empirical acceptance odds and simulate raising one reviewer by +1 or +2 points during rebuttal."
+              )}
+            </p>
+            <div className="calc-grid">
+              <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13 }}>
+                <strong>{tx("評審分數（以逗號或空格分隔，1–10）", "Reviewer Scores (comma or space separated, 1–10)")}</strong>
+                <input
+                  type="text"
+                  value={calcScores}
+                  onChange={(e) => setCalcScores(e.target.value)}
+                  style={{ padding: "9px 12px", border: "1px solid var(--border-strong)", borderRadius: 6, fontSize: 14 }}
+                />
+              </label>
+              <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13 }}>
+                <strong>{tx("研究子領域", "Research Domain")}</strong>
+                <select
+                  value={calcDomain}
+                  onChange={(e) => setCalcDomain(e.target.value)}
+                  style={{ padding: "9px 12px", border: "1px solid var(--border-strong)", borderRadius: 6, fontSize: 14, background: "var(--paper)" }}
+                >
+                  {activeSlice.domains.map((d) => (
+                    <option key={d.domain} value={d.domain}>{d.domain} ({d.accept_rate}%)</option>
+                  ))}
+                </select>
+              </label>
+              <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13 }}>
+                <strong>{tx("最棘手的審稿批評類型", "Primary Reviewer Concern")}</strong>
+                <select
+                  value={calcConcern}
+                  onChange={(e) => setCalcConcern(e.target.value)}
+                  style={{ padding: "9px 12px", border: "1px solid var(--border-strong)", borderRadius: 6, fontSize: 14, background: "var(--paper)" }}
+                >
+                  {activeSlice.concerns.map((c) => (
+                    <option key={c.tag} value={c.tag}>
+                      {lang === "en" ? CONCERN_LABELS_EN[c.tag] || c.tag : zhOnly(c.label_zh)} ({c.survival_rate}%)
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <div className="calc-result">
+              <div className="kpi-grid" style={{ margin: "0 0 14px" }}>
+                <div className="kpi-card">
+                  <div className="kpi-label">{tx("目前均分 / 歷史錄取率", "Current Avg / Odds")}</div>
+                  <div className="kpi-value amber">{baseRate}%</div>
+                  <div className="kpi-sub">avg {calcAvg.toFixed(2)} ({parsedCalcScores.length} {tx("位評審", "reviewers")})</div>
+                </div>
+                <div className="kpi-card">
+                  <div className="kpi-label">{tx("若拉高 1 位評審 +1 分", "If 1 Reviewer +1 Pt")}</div>
+                  <div className="kpi-value">{plus1Rate}%</div>
+                  <div className="kpi-sub">
+                    avg {calcAvgPlus1.toFixed(2)} ({plus1Rate >= baseRate ? "+" : ""}{(plus1Rate - baseRate).toFixed(1)}pp)
+                  </div>
+                </div>
+                <div className="kpi-card">
+                  <div className="kpi-label">{tx("若拉高 1 位評審 +2 分", "If 1 Reviewer +2 Pts")}</div>
+                  <div className="kpi-value accept">{plus2Rate}%</div>
+                  <div className="kpi-sub">
+                    avg {calcAvgPlus2.toFixed(2)} ({plus2Rate >= baseRate ? "+" : ""}{(plus2Rate - baseRate).toFixed(1)}pp)
+                  </div>
+                </div>
+                <div className="kpi-card">
+                  <div className="kpi-label">{tx("領域基準 vs. 該批評存活率", "Domain vs. Concern Rate")}</div>
+                  <div className="kpi-value" style={{ fontSize: 22 }}>
+                    {domObj?.accept_rate ?? "—"}% / {conObj?.survival_rate ?? "—"}%
+                  </div>
+                  <div className="kpi-sub">{calcDomain}</div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setDomainFilter(calcDomain);
+                  setConcernFilter(calcConcern);
+                  setOutcomeFilter("ACCEPT");
+                  setTab("explorer");
+                }}
+                style={{
+                  padding: "10px 18px",
+                  borderRadius: 7,
+                  border: "none",
+                  background: "var(--ink)",
+                  color: "var(--bg)",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  fontSize: 13.5,
+                }}
+              >
+                {tx("一鍵查看同領域＋同負評「成功翻盤錄取」真實案例 →", "Inspect Matching Accepted Turnaround Cases →")}
+              </button>
+            </div>
+          </div>
+        );
+      })()}
+
       {tab === "yoy" && hasYoY && y24 && y25 && (
         <>
+          {overview.yoy_report && (
+            <div className="section-card">
+              <div className="kicker">2024 → 2025 EXECUTIVE SYNTHESIS · 18,593 PAPERS</div>
+              <h2 className="section-title">
+                {lang === "en" ? overview.yoy_report.headline_en : zhOnly(overview.yoy_report.headline_zh)}
+              </h2>
+              <div className="takeaway-grid">
+                {overview.yoy_report.takeaways.map((tk, idx) => (
+                  <div key={idx} className="takeaway-card">
+                    <div className="takeaway-metric">{tk.metric}</div>
+                    <div style={{ fontWeight: 700, marginBottom: 4 }}>
+                      {lang === "en" ? tk.title_en : zhOnly(tk.title_zh)}
+                    </div>
+                    <div style={{ fontSize: 13, color: "var(--ink-muted)" }}>
+                      {lang === "en" ? tk.body_en : zhOnly(tk.body_zh)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="section-card">
             <h2 className="section-title">{tx("ICLR 2024 → 2025 各子領域投稿爆發與錄取率變動", "ICLR 2024 → 2025 Domain Growth & Acceptance Shift")}</h2>
             <p className="section-desc">
@@ -334,7 +503,7 @@ export default function App() {
                 `Analyzed papers surged from ${y24.stats.total_papers.toLocaleString()} (2024) to ${y25.stats.total_papers.toLocaleString()} (2025) (+${(((y25.stats.total_papers - y24.stats.total_papers) / y24.stats.total_papers) * 100).toFixed(1)}%).`
               )}
             </p>
-            <table className="data-table">
+            <div className="table-wrap"><table className="data-table">
               <thead>
                 <tr>
                   <th>{tx("研究領域", "Domain")}</th>
@@ -369,12 +538,12 @@ export default function App() {
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="section-card">
             <h2 className="section-title">{tx("十大審稿批評致命度跨年比較（2024 vs. 2025）", "Fatal Concern Survival Rates: 2024 vs. 2025")}</h2>
-            <table className="data-table">
+            <div className="table-wrap"><table className="data-table">
               <thead>
                 <tr>
                   <th>{tx("審稿批評類型", "Concern Type")}</th>
@@ -398,7 +567,7 @@ export default function App() {
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
           </div>
         </>
       )}

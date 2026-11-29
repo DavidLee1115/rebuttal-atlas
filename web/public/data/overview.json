@@ -2416,5 +2416,39 @@
         }
       ]
     }
+  },
+  "yoy_report": {
+    "headline_zh": "ICLR 2024–2025：18,593 篇論文揭示的四個反直覺趨勢",
+    "headline_en": "ICLR 2024–2025: Four counterintuitive trends across 18,593 papers",
+    "takeaways": [
+      {
+        "metric": "total_papers; accepted; accept_rate",
+        "title_zh": "投稿激增，錄取率反而上升",
+        "title_en": "Submissions surged, yet acceptance rose",
+        "body_zh": "投稿量從 7,193 篇增至 11,400 篇，但錄取量也從 2,247 篇增至 3,682 篇；整體錄取率因此從 31.2% 升至 32.3%。",
+        "body_en": "Submissions rose from 7,193 to 11,400, but acceptances also grew from 2,247 to 3,682. The overall acceptance rate increased from 31.2% to 32.3%."
+      },
+      {
+        "metric": "LLM & Alignment; Trustworthy & Safety",
+        "title_zh": "熱門領域擴張，錄取率卻走低",
+        "title_en": "A booming field became less selective only in volume",
+        "body_zh": "LLM 與對齊領域投稿從 551 篇增至 1,330 篇，錄取量從 219 篇增至 470 篇，但錄取率從 39.7% 降至 35.3%。同期，可信任與安全領域的錄取率則從 24.9% 升至 28.0%。",
+        "body_en": "LLM & Alignment submissions grew from 551 to 1,330 and acceptances from 219 to 470, yet its acceptance rate fell from 39.7% to 35.3%. Trustworthy & Safety moved in the opposite direction, from 24.9% to 28.0%."
+      },
+      {
+        "metric": "generalization_or_dataset_scope; limited_novelty_or_incremental",
+        "title_zh": "泛化能力受質疑，錄取率仍高於整體",
+        "title_en": "A generalization concern did not mean below-average acceptance",
+        "body_zh": "被指出資料集覆蓋或泛化能力不足的論文，錄取率在 2024 年為 34.3%、2025 年為 35.4%，均高於各年整體的 31.2% 與 32.3%。相較之下，被質疑創新性的論文錄取率分別為 25.2% 與 25.6%；這些數據呈現關聯，不能證明疑慮造成錄取結果。",
+        "body_en": "Papers flagged for dataset scope or generalization had acceptance rates of 34.3% in 2024 and 35.4% in 2025, above the respective overall rates of 31.2% and 32.3%. For papers flagged for limited novelty, the rates were 25.2% and 25.6%. These associations do not establish causation."
+      },
+      {
+        "metric": "Other ML",
+        "title_zh": "整體擴招之際，其他機器學習類別錄取量反降",
+        "title_en": "One catch-all category lost acceptances amid overall expansion",
+        "body_zh": "其他機器學習類別的投稿從 397 篇增至 474 篇，錄取量卻從 98 篇降至 87 篇，錄取率從 24.7% 降至 18.4%；同期整體錄取量則從 2,247 篇增至 3,682 篇。",
+        "body_en": "Other ML submissions rose from 397 to 474, but acceptances fell from 98 to 87 and the acceptance rate dropped from 24.7% to 18.4%. Overall acceptances rose from 2,247 to 3,682 over the same period."
+      }
+    ]
   }
 }

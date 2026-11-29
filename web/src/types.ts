@@ -98,8 +98,21 @@ export interface AtlasSlice {
   score_curve: ScoreBucket[];
 }
 
+export interface YoYReport {
+  headline_zh: string;
+  headline_en: string;
+  takeaways: Array<{
+    metric: string;
+    title_zh: string;
+    title_en: string;
+    body_zh: string;
+    body_en: string;
+  }>;
+}
+
 export interface AtlasOverview extends AtlasSlice {
   updated_at: string;
   years?: number[];
   by_year?: Record<string, AtlasSlice>;
+  yoy_report?: YoYReport;
 }
