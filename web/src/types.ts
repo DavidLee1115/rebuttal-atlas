@@ -81,8 +81,7 @@ export interface ScoreBucket {
   accept_rate: number;
 }
 
-export interface AtlasOverview {
-  updated_at: string;
+export interface AtlasSlice {
   stats: {
     total_papers: number;
     accepted: number;
@@ -97,4 +96,10 @@ export interface AtlasOverview {
   concerns: ConcernStat[];
   strategies: StrategyStat[];
   score_curve: ScoreBucket[];
+}
+
+export interface AtlasOverview extends AtlasSlice {
+  updated_at: string;
+  years?: number[];
+  by_year?: Record<string, AtlasSlice>;
 }

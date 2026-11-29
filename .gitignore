@@ -3,6 +3,7 @@ data/raw/
 data/batch/
 data/cache/
 data/corpus.jsonl
+data/corpus_2025.jsonl
 data/usage_log.json
 web/node_modules/
 web/dist/

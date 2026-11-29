@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Aggregate RebuttalAtlas corpus + OpenAI Batch analyses into compact static JSON files for the web app."""
+"""Aggregate multi-year RebuttalAtlas (ICLR 2024 + ICLR 2025) into compact static JSON files.
+
+Outputs:
+  - web/public/data/overview.json     (~60 KB: combined + per-year YoY 2024 vs 2025 comparisons)
+  - web/public/data/papers_2024.json  (ICLR 2024 papers)
+  - web/public/data/papers_2025.json  (ICLR 2025 papers)
+"""
 
 from __future__ import annotations
 
@@ -10,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-CORPUS_PATH = ROOT / "data" / "corpus.jsonl"
+CORPUS_PATHS = [ROOT / "data" / "corpus.jsonl", ROOT / "data" / "corpus_2025.jsonl"]
 ANALYSIS_DIR = ROOT / "data" / "cache" / "analysis"
 EXPORT_DIR = ROOT / "web" / "public" / "data"
 
@@ -41,19 +47,7 @@ STRATEGY_LABELS_ZH = {
 }
 
 
-def main() -> None:
-    if not CORPUS_PATH.exists():
-        raise SystemExit(f"Missing {CORPUS_PATH}")
-
-    corpus: dict[str, dict[str, Any]] = {}
-    with CORPUS_PATH.open("r", encoding="utf-8") as fh:
-        for line in fh:
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            corpus[row["paper_id"]] = row
-
-    papers_out: list[dict[str, Any]] = []
+def compute_slice_agg(records: list[dict[str, Any]]) -> dict[str, Any]:
     domain_stats: dict[str, dict[str, Any]] = defaultdict(
         lambda: {"total": 0, "accepted": 0, "rejected": 0, "borderline_accepted": 0, "borderline_total": 0, "score_sum": 0.0, "score_cnt": 0}
     )
@@ -66,18 +60,11 @@ def main() -> None:
     archetype_counts: Counter[str] = Counter()
     score_buckets: dict[str, dict[str, int]] = defaultdict(lambda: {"total": 0, "accepted": 0})
 
-    for analysis_path in sorted(ANALYSIS_DIR.glob("*.json")):
-        pid = analysis_path.stem
-        base = corpus.get(pid)
-        if not base:
-            continue
-        ai = json.loads(analysis_path.read_text(encoding="utf-8"))
-
-        accepted = base.get("accepted")
-        is_bl = bool(base.get("is_borderline"))
-        domain = ai.get("research_domain", "Other ML")
-        arch = ai.get("outcome_archetype", "withdrawn_or_unknown")
-        archetype_counts[arch] += 1
+    for p in records:
+        accepted = p["accepted"]
+        is_bl = p["is_borderline"]
+        domain = p["domain"]
+        archetype_counts[p["archetype"]] += 1
 
         ds = domain_stats[domain]
         ds["total"] += 1
@@ -89,41 +76,42 @@ def main() -> None:
             ds["borderline_total"] += 1
             if accepted is True:
                 ds["borderline_accepted"] += 1
-        if isinstance(base.get("avg_score"), (int, float)):
-            ds["score_sum"] += float(base["avg_score"])
+        if isinstance(p.get("avg_score"), (int, float)):
+            ds["score_sum"] += float(p["avg_score"])
             ds["score_cnt"] += 1
-            bkey = f"{round(float(base['avg_score']) * 2) / 2:.1f}"
+            bkey = f"{round(float(p['avg_score']) * 2) / 2:.1f}"
             score_buckets[bkey]["total"] += 1
             if accepted is True:
                 score_buckets[bkey]["accepted"] += 1
 
         seen_tags: set[str] = set()
-        for c in ai.get("primary_concerns", []):
+        for c in p.get("concerns", []):
             tag = c.get("tag")
             if not tag or tag in seen_tags:
                 continue
             seen_tags.add(tag)
             cs = concern_stats[tag]
             cs["total"] += 1
-            if c.get("severity") == "fatal" or ai.get("fatal_flaw_tag") == tag:
+            if c.get("severity") == "fatal" or p.get("fatal_flaw") == tag:
                 cs["fatal"] += 1
             if accepted is True:
                 cs["accepted"] += 1
             elif accepted is False:
                 cs["rejected"] += 1
-            if len(cs["examples"]) < 6 and c.get("evidence_quote"):
+            if len(cs["examples"]) < 4 and c.get("evidence_quote"):
                 cs["examples"].append(
                     {
-                        "paper_id": pid,
-                        "title": base["title"],
+                        "paper_id": p["id"],
+                        "year": p["year"],
+                        "title": p["title"],
                         "accepted": accepted,
-                        "avg_score": base.get("avg_score"),
+                        "avg_score": p.get("avg_score"),
                         "summary_zh": c.get("summary_zh", ""),
                         "quote": c.get("evidence_quote", ""),
                     }
                 )
 
-        for strat in set(ai.get("rebuttal_or_revision_levers", [])):
+        for strat in set(p.get("levers", [])):
             ss = strategy_stats[strat]
             ss["total"] += 1
             if accepted is True:
@@ -134,43 +122,6 @@ def main() -> None:
                 ss["borderline_total"] += 1
                 if accepted is True:
                     ss["borderline_accepted"] += 1
-
-        papers_out.append(
-            {
-                "id": pid,
-                "venue": base["venue"],
-                "year": base["year"],
-                "title": base["title"],
-                "decision": base["decision_raw"] or base["decision_tier"],
-                "decision_tier": base["decision_tier"],
-                "accepted": accepted,
-                "scores": base.get("scores", []),
-                "avg_score": base.get("avg_score"),
-                "score_spread": base.get("score_spread"),
-                "is_borderline": is_bl,
-                "domain": domain,
-                "archetype": arch,
-                "consensus": ai.get("reviewer_consensus"),
-                "fatal_flaw": ai.get("fatal_flaw_tag"),
-                "concerns": ai.get("primary_concerns", []),
-                "levers": ai.get("rebuttal_or_revision_levers", []),
-                "verdict_zh": ai.get("verdict_reason_zh", ""),
-                "verdict_en": ai.get("verdict_reason_en", ""),
-                "tip_zh": ai.get("rebuttal_playbook_tip_zh", ""),
-                "tip_en": ai.get("rebuttal_playbook_tip_en", ""),
-                "quote": ai.get("standout_quote_en", ""),
-                "severity": ai.get("severity_score", 5),
-                "openreview_url": f"https://openreview.net/forum?id={pid}",
-            }
-        )
-
-    papers_out.sort(
-        key=lambda p: (
-            0 if (p["is_borderline"] and p["accepted"] is True) else (1 if p["is_borderline"] else 2),
-            -(p["score_spread"] or 0.0),
-            p["id"],
-        )
-    )
 
     domains_list = []
     for name, d in sorted(domain_stats.items(), key=lambda kv: -kv[1]["total"]):
@@ -232,17 +183,16 @@ def main() -> None:
             "accept_rate": round(v["accepted"] / v["total"] * 100, 1) if v["total"] else 0.0,
         }
         for k, v in sorted(score_buckets.items(), key=lambda kv: float(kv[0]))
-        if v["total"] >= 3
+        if v["total"] >= 5
     ]
 
-    total_n = len(papers_out)
-    acc_n = sum(1 for p in papers_out if p["accepted"] is True)
-    rej_n = sum(1 for p in papers_out if p["accepted"] is False)
-    bl_n = sum(1 for p in papers_out if p["is_borderline"])
-    bl_acc = sum(1 for p in papers_out if p["is_borderline"] and p["accepted"] is True)
+    total_n = len(records)
+    acc_n = sum(1 for p in records if p["accepted"] is True)
+    rej_n = sum(1 for p in records if p["accepted"] is False)
+    bl_n = sum(1 for p in records if p["is_borderline"])
+    bl_acc = sum(1 for p in records if p["is_borderline"] and p["accepted"] is True)
 
-    overview = {
-        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    return {
         "stats": {
             "total_papers": total_n,
             "accepted": acc_n,
@@ -259,12 +209,92 @@ def main() -> None:
         "score_curve": score_curve,
     }
 
+
+def main() -> None:
+    corpus: dict[str, dict[str, Any]] = {}
+    for cp in CORPUS_PATHS:
+        if not cp.exists():
+            continue
+        with cp.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                corpus[row["paper_id"]] = row
+    if not corpus:
+        raise SystemExit("No corpus files found in data/")
+
+    papers_by_year: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    all_papers: list[dict[str, Any]] = []
+
+    for analysis_path in sorted(ANALYSIS_DIR.glob("*.json")):
+        pid = analysis_path.stem
+        base = corpus.get(pid)
+        if not base:
+            continue
+        ai = json.loads(analysis_path.read_text(encoding="utf-8"))
+        rec = {
+            "id": pid,
+            "venue": base["venue"],
+            "year": int(base["year"]),
+            "title": base["title"],
+            "decision": base["decision_raw"] or base["decision_tier"],
+            "decision_tier": base["decision_tier"],
+            "accepted": base.get("accepted"),
+            "scores": base.get("scores", []),
+            "avg_score": base.get("avg_score"),
+            "score_spread": base.get("score_spread"),
+            "is_borderline": bool(base.get("is_borderline")),
+            "domain": ai.get("research_domain", "Other ML"),
+            "archetype": ai.get("outcome_archetype", "withdrawn_or_unknown"),
+            "consensus": ai.get("reviewer_consensus"),
+            "fatal_flaw": ai.get("fatal_flaw_tag"),
+            "concerns": ai.get("primary_concerns", []),
+            "levers": ai.get("rebuttal_or_revision_levers", []),
+            "verdict_zh": ai.get("verdict_reason_zh", ""),
+            "verdict_en": ai.get("verdict_reason_en", ""),
+            "tip_zh": ai.get("rebuttal_playbook_tip_zh", ""),
+            "tip_en": ai.get("rebuttal_playbook_tip_en", ""),
+            "quote": ai.get("standout_quote_en", ""),
+            "severity": ai.get("severity_score", 5),
+            "openreview_url": f"https://openreview.net/forum?id={pid}",
+        }
+        all_papers.append(rec)
+        papers_by_year[rec["year"]].append(rec)
+
+    for yr, lst in papers_by_year.items():
+        lst.sort(
+            key=lambda p: (
+                0 if (p["is_borderline"] and p["accepted"] is True) else (1 if p["is_borderline"] else 2),
+                -(p["score_spread"] or 0.0),
+                p["id"],
+            )
+        )
+
+    combined = compute_slice_agg(all_papers)
+    years_available = sorted(papers_by_year.keys())
+    by_year = {str(yr): compute_slice_agg(papers_by_year[yr]) for yr in years_available}
+
+    overview = {
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "years": years_available,
+        **combined,
+        "by_year": by_year,
+    }
+
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    # Remove old monolithic papers.json if present so repo stays compact
+    old_mono = EXPORT_DIR / "papers.json"
+    if old_mono.exists():
+        old_mono.unlink()
+
     (EXPORT_DIR / "overview.json").write_text(json.dumps(overview, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (EXPORT_DIR / "papers.json").write_text(
-        json.dumps(papers_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-    )
-    print(f"[export] Exported {total_n} analyzed papers + aggregations -> {EXPORT_DIR}", flush=True)
+    for yr in years_available:
+        pfile = EXPORT_DIR / f"papers_{yr}.json"
+        pfile.write_text(json.dumps(papers_by_year[yr], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"[export] Wrote {len(papers_by_year[yr]):,} papers ({yr}) -> {pfile.name} ({pfile.stat().st_size / (1024*1024):.1f} MB)", flush=True)
+
+    print(f"[export] Grand total: {len(all_papers):,} papers across years {years_available} -> {EXPORT_DIR}", flush=True)
 
 
 if __name__ == "__main__":

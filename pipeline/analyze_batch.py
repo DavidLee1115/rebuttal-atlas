@@ -225,11 +225,11 @@ def build_request_body(paper: dict[str, Any], model: str, reasoning: str = "none
     return body
 
 
-def load_pending_papers(limit: int = 0, force: bool = False) -> list[dict[str, Any]]:
-    if not CORPUS_PATH.exists():
-        raise SystemExit(f"Corpus not found at {CORPUS_PATH}. Run pipeline/fetch_iclr.py first.")
+def load_pending_papers(corpus_path: Path = CORPUS_PATH, limit: int = 0, force: bool = False) -> list[dict[str, Any]]:
+    if not corpus_path.exists():
+        raise SystemExit(f"Corpus not found at {corpus_path}.")
     selected: list[dict[str, Any]] = []
-    with CORPUS_PATH.open("r", encoding="utf-8") as fh:
+    with corpus_path.open("r", encoding="utf-8") as fh:
         for line in fh:
             if not line.strip():
                 continue
@@ -260,6 +260,7 @@ def main() -> None:
     parser.add_argument("--mode", default="batch", choices=["batch", "sync"])
     parser.add_argument("--action", default="submit", choices=["submit", "status", "collect"])
     parser.add_argument("--batch-id", default="")
+    parser.add_argument("--corpus", default=str(CORPUS_PATH))
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--chunk-size", type=int, default=2500)
     parser.add_argument("--force", action="store_true")
@@ -346,7 +347,7 @@ def main() -> None:
         )
         return
 
-    papers = load_pending_papers(limit=args.limit, force=args.force)
+    papers = load_pending_papers(corpus_path=Path(args.corpus), limit=args.limit, force=args.force)
     if not papers:
         print("[analyze] No pending papers to analyze.")
         return
@@ -412,6 +413,8 @@ def main() -> None:
                 }
                 fh.write(json.dumps(line, ensure_ascii=False) + "\n")
 
+        size_mb = jsonl_path.stat().st_size / (1024 * 1024)
+        print(f"[submit] Uploading part {part_idx}/{len(chunks)} ({len(chunk)} papers, {size_mb:.1f} MB)...", flush=True)
         uploaded = client.files.create(file=jsonl_path.open("rb"), purpose="batch")
         batch = client.batches.create(
             input_file_id=uploaded.id,
