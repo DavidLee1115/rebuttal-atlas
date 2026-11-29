@@ -1,0 +1,2454 @@
+{
+  "updated_at": "2026-11-29T14:23:02+00:00",
+  "years": [
+    2024,
+    2025
+  ],
+  "stats": {
+    "total_papers": 18593,
+    "accepted": 5929,
+    "rejected": 12664,
+    "accept_rate": 31.9,
+    "borderline_papers": 17920,
+    "borderline_accepted": 5749,
+    "borderline_accept_rate": 32.1
+  },
+  "archetypes": {
+    "contested_reject": 3876,
+    "strong_accept": 2187,
+    "borderline_reject": 6074,
+    "clear_reject": 2703,
+    "contested_accept": 990,
+    "borderline_accept": 2752,
+    "withdrawn_or_unknown": 11
+  },
+  "domains": [
+    {
+      "domain": "Multimodal & Vision",
+      "total": 3310,
+      "accepted": 1007,
+      "rejected": 2303,
+      "accept_rate": 30.4,
+      "borderline_total": 3222,
+      "borderline_accept_rate": 30.5,
+      "avg_score": 5.14
+    },
+    {
+      "domain": "Trustworthy & Safety",
+      "total": 2213,
+      "accepted": 590,
+      "rejected": 1623,
+      "accept_rate": 26.7,
+      "borderline_total": 2130,
+      "borderline_accept_rate": 27.3,
+      "avg_score": 5.01
+    },
+    {
+      "domain": "Theory & Optimization",
+      "total": 2057,
+      "accepted": 753,
+      "rejected": 1304,
+      "accept_rate": 36.6,
+      "borderline_total": 1988,
+      "borderline_accept_rate": 36.4,
+      "avg_score": 5.33
+    },
+    {
+      "domain": "RL & Control",
+      "total": 1908,
+      "accepted": 632,
+      "rejected": 1276,
+      "accept_rate": 33.1,
+      "borderline_total": 1824,
+      "borderline_accept_rate": 33.7,
+      "avg_score": 5.16
+    },
+    {
+      "domain": "LLM & Alignment",
+      "total": 1881,
+      "accepted": 689,
+      "rejected": 1192,
+      "accept_rate": 36.6,
+      "borderline_total": 1814,
+      "borderline_accept_rate": 36.7,
+      "avg_score": 5.31
+    },
+    {
+      "domain": "Science & Bio ML",
+      "total": 1504,
+      "accepted": 468,
+      "rejected": 1036,
+      "accept_rate": 31.1,
+      "borderline_total": 1424,
+      "borderline_accept_rate": 31.5,
+      "avg_score": 5.03
+    },
+    {
+      "domain": "Efficiency & Systems",
+      "total": 1477,
+      "accepted": 463,
+      "rejected": 1014,
+      "accept_rate": 31.3,
+      "borderline_total": 1422,
+      "borderline_accept_rate": 31.6,
+      "avg_score": 5.14
+    },
+    {
+      "domain": "Generative & Diffusion",
+      "total": 1477,
+      "accepted": 555,
+      "rejected": 922,
+      "accept_rate": 37.6,
+      "borderline_total": 1426,
+      "borderline_accept_rate": 37.3,
+      "avg_score": 5.29
+    },
+    {
+      "domain": "Graph & Geometric ML",
+      "total": 1161,
+      "accepted": 329,
+      "rejected": 832,
+      "accept_rate": 28.3,
+      "borderline_total": 1117,
+      "borderline_accept_rate": 28.6,
+      "avg_score": 5.06
+    },
+    {
+      "domain": "Other ML",
+      "total": 871,
+      "accepted": 185,
+      "rejected": 686,
+      "accept_rate": 21.2,
+      "borderline_total": 839,
+      "borderline_accept_rate": 21.5,
+      "avg_score": 4.81
+    },
+    {
+      "domain": "Agents & Reasoning",
+      "total": 734,
+      "accepted": 258,
+      "rejected": 476,
+      "accept_rate": 35.1,
+      "borderline_total": 714,
+      "borderline_accept_rate": 35.3,
+      "avg_score": 5.21
+    }
+  ],
+  "concerns": [
+    {
+      "tag": "weak_or_missing_baselines",
+      "label_zh": "基線模型偏弱或缺失",
+      "total": 11902,
+      "fatal_count": 2363,
+      "accepted": 3350,
+      "rejected": 8552,
+      "survival_rate": 28.1,
+      "examples": [
+        {
+          "paper_id": "0074qaufB6",
+          "year": 2024,
+          "title": "InfoNet: Missing Information Retrieval in Multi-Stream Sensing Systems",
+          "accepted": false,
+          "avg_score": 3.0,
+          "summary_zh": "兩位負面評審認為缺少有競爭力的缺失模態、特徵重建及聲源定位基線，無法判斷方法是否優於現有替代方案；較正面的評審也指出主要採用較舊的 SELDNet。",
+          "quote": "There is no way of knowing that this whole implicit uncertainty estimation and conditional interpolation would yield a higher performance over a simple baseline."
+        },
+        {
+          "paper_id": "00SnKBGTsz",
+          "year": 2025,
+          "title": "DataEnvGym: Data Generation Agents in Teacher Environments with Student Feedback",
+          "accepted": true,
+          "avg_score": 7.5,
+          "summary_zh": "評估主要依賴簡單的資料生成代理，缺少與更進階代理及課程學習、主動學習等既有方法的直接比較。",
+          "quote": "there's no direct comparison with existing methods for model improvement."
+        },
+        {
+          "paper_id": "00ezkB2iZf",
+          "year": 2025,
+          "title": "MedFuzz: Exploring the Robustness of Large Language Models in Medical Question Answering",
+          "accepted": false,
+          "avg_score": 4.25,
+          "summary_zh": "缺少與通用領域對抗提示方法的實驗比較，無法充分確認醫療專用方法的增益。",
+          "quote": "Is there a reason why general domain adversarial prompting wasn't shown to be sufficient?"
+        },
+        {
+          "paper_id": "01Yi8rzoNs",
+          "year": 2024,
+          "title": "Visual Chain of Thought: Bridging Logical Gaps with Multimodal Infillings",
+          "accepted": false,
+          "avg_score": 4.25,
+          "summary_zh": "兩位評審要求與真實標註比較，以判斷生成的中間步驟品質及其與任務合理上界的差距。",
+          "quote": "it would still be reasonable to conduct evaluation on the ground truth annotations."
+        }
+      ]
+    },
+    {
+      "tag": "missing_experiments_or_ablations",
+      "label_zh": "缺少消融或關鍵實驗",
+      "total": 11539,
+      "fatal_count": 1817,
+      "accepted": 3541,
+      "rejected": 7998,
+      "survival_rate": 30.7,
+      "examples": [
+        {
+          "paper_id": "00SnKBGTsz",
+          "year": 2025,
+          "title": "DataEnvGym: Data Generation Agents in Teacher Environments with Student Feedback",
+          "accepted": true,
+          "avg_score": 7.5,
+          "summary_zh": "技能發現品質的分析不足，尚需量化技能的連貫性、覆蓋度與相關性，並釐清其對學生表現的影響。",
+          "quote": "a more thorough investigation is needed."
+        },
+        {
+          "paper_id": "00ezkB2iZf",
+          "year": 2025,
+          "title": "MedFuzz: Exploring the Robustness of Large Language Models in Medical Question Answering",
+          "accepted": false,
+          "avg_score": 4.25,
+          "summary_zh": "缺少對攻擊者模型、病患特徵與迭代次數 K 的影響分析，難以判斷結果對方法設定的敏感度。",
+          "quote": "analyzing the effect of the choice of the LLM attacker, the irrelvant factors or the choice of K"
+        },
+        {
+          "paper_id": "01Yi8rzoNs",
+          "year": 2024,
+          "title": "Visual Chain of Thought: Bridging Logical Gaps with Multimodal Infillings",
+          "accepted": false,
+          "avg_score": 4.25,
+          "summary_zh": "生成內容的人評品質尚不能證明合成資料能改善視覺敘事或 WikiHow 等下游任務；多位評審要求以既有任務評測協定驗證實際效益。",
+          "quote": "a more important dimension, IMO, is whether the infilled image/caption is useful for downstream tasks."
+        },
+        {
+          "paper_id": "01ep65umEr",
+          "year": 2024,
+          "title": "TeLLMe what you see: Using LLMs to Explain Neurons in Vision Models",
+          "accepted": false,
+          "avg_score": 5.25,
+          "summary_zh": "缺少針對活化值取整與實際活化訊號必要性的消融，也未用神經元干預檢驗解釋的忠實度。",
+          "quote": "the rationale for rounding should be experimentally justified."
+        }
+      ]
+    },
+    {
+      "tag": "generalization_or_dataset_scope",
+      "label_zh": "資料集覆蓋或泛化能力不足",
+      "total": 11066,
+      "fatal_count": 1436,
+      "accepted": 3875,
+      "rejected": 7191,
+      "survival_rate": 35.0,
+      "examples": [
+        {
+          "paper_id": "0074qaufB6",
+          "year": 2024,
+          "title": "InfoNet: Missing Information Retrieval in Multi-Stream Sensing Systems",
+          "accepted": false,
+          "avg_score": 3.0,
+          "summary_zh": "評估資料規模低於 100 小時，較大資料集與其他多模態任務上的表現仍不明確，限制了對通用性的判斷。",
+          "quote": "The model is only tested under limited data setting (<100 hours)."
+        },
+        {
+          "paper_id": "00SnKBGTsz",
+          "year": 2025,
+          "title": "DataEnvGym: Data Generation Agents in Teacher Environments with Student Feedback",
+          "accepted": true,
+          "avg_score": 7.5,
+          "summary_zh": "資料生成過度依賴 LLM，生成資料的品質、多樣性，以及替代生成方法的適用性仍待驗證。",
+          "quote": "it raises concerns about the quality and diversity of the generated data."
+        },
+        {
+          "paper_id": "00ezkB2iZf",
+          "year": 2025,
+          "title": "MedFuzz: Exploring the Robustness of Large Language Models in Medical Question Answering",
+          "accepted": false,
+          "avg_score": 4.25,
+          "summary_zh": "僅使用 MedQA，且仍是多選題，限制了對其他醫療問答資料與臨床情境的外推。",
+          "quote": "Is there a reason why only one dataset was included and it was a multiple-choice one?"
+        },
+        {
+          "paper_id": "014CgNPAGy",
+          "year": 2024,
+          "title": "On the Role of Momentum in the Implicit Bias of Gradient Descent for Diagonal Linear Networks",
+          "accepted": false,
+          "avg_score": 4.75,
+          "summary_zh": "理論分析限於對角線性網路，評審詢問是否能推廣至非對角的多層網路。",
+          "quote": "Would it be difficult to generalize the results to multilayer networks that are not diagonal?"
+        }
+      ]
+    },
+    {
+      "tag": "limited_novelty_or_incremental",
+      "label_zh": "創新性受質疑／偏漸進式",
+      "total": 10386,
+      "fatal_count": 2920,
+      "accepted": 2638,
+      "rejected": 7748,
+      "survival_rate": 25.4,
+      "examples": [
+        {
+          "paper_id": "014CgNPAGy",
+          "year": 2024,
+          "title": "On the Role of Momentum in the Implicit Bias of Gradient Descent for Diagonal Linear Networks",
+          "accepted": false,
+          "avg_score": 4.75,
+          "summary_zh": "評審指出已有研究分析動量的隱式正則化與連續時間近似，質疑本文是否只是將既有結論延伸至對角網路；但另有評審認為貢獻具新穎性。",
+          "quote": "the theorem from the paper can be extended to diagonal networks with calcualtions (with almost the same conclusion as theirs)."
+        },
+        {
+          "paper_id": "01wMplF8TL",
+          "year": 2025,
+          "title": "INSTRUCTION-FOLLOWING LLMS FOR TIME SERIES PREDICTION: A TWO-STAGE MULTIMODAL APPROACH",
+          "accepted": false,
+          "avg_score": 4.5,
+          "summary_zh": "一位評審認為技術組件主要沿用既有方法、貢獻偏漸進；其他評審則肯定兩階段框架與提示方法的新意。",
+          "quote": "Integrating LLMs with time series is an incremental step rather than a groundbreaking contribution."
+        },
+        {
+          "paper_id": "02Od16GFRW",
+          "year": 2025,
+          "title": "Ensembles provably learn equivariance through data augmentation",
+          "accepted": false,
+          "avg_score": 5.0,
+          "summary_zh": "雖然論文將既有結果推廣至非 NTK 情境，但評審對理論增量的價值有分歧；領域主席認為貢獻偏小。",
+          "quote": "The theoretical contribution it appears to be minor"
+        },
+        {
+          "paper_id": "02Ug9N8DCI",
+          "year": 2024,
+          "title": "GateLoop: Fully Data-Controlled Linear Recurrence for Sequence Modeling",
+          "accepted": false,
+          "avg_score": 3.5,
+          "summary_zh": "資料控制狀態轉移被認為有潛力，但技術貢獻幅度與相對既有時間變動遞迴、平行掃描方法的新意尚未充分釐清。",
+          "quote": "time-variance does not affect parallel-scan compatibility with recurrences."
+        }
+      ]
+    },
+    {
+      "tag": "theoretical_or_methodological_flaw",
+      "label_zh": "理論證明或方法設計漏洞",
+      "total": 10142,
+      "fatal_count": 2793,
+      "accepted": 3084,
+      "rejected": 7058,
+      "survival_rate": 30.4,
+      "examples": [
+        {
+          "paper_id": "00ezkB2iZf",
+          "year": 2025,
+          "title": "MedFuzz: Exploring the Robustness of Large Language Models in Medical Question Answering",
+          "accepted": false,
+          "avg_score": 4.25,
+          "summary_zh": "核心攻擊假設缺乏充分驗證：新增病患特徵是否符合臨床情境，以及是否保持原有正確答案，不能僅靠提示詞與少量案例確立。",
+          "quote": "there is no empirical proof that this is the case other than the analysis of a handful of case studies"
+        },
+        {
+          "paper_id": "014CgNPAGy",
+          "year": 2024,
+          "title": "On the Role of Momentum in the Implicit Bias of Gradient Descent for Diagonal Linear Networks",
+          "accepted": false,
+          "avg_score": 4.75,
+          "summary_zh": "一位評審認為定理 1 的證明在建立動量 ODE 後仍忽略 η² 項，卻未將結論表述為近似結果或量化誤差；另有評審對連續時間近似提出技術疑慮。",
+          "quote": "the $\\eta^2$ terms are ignored even after the modelling with an ODE."
+        },
+        {
+          "paper_id": "01ep65umEr",
+          "year": 2024,
+          "title": "TeLLMe what you see: Using LLMs to Explain Neurons in Vision Models",
+          "accepted": false,
+          "avg_score": 5.25,
+          "summary_zh": "解釋生成與評估均依賴 LLM，相關性分數可能反映模型本身，而非解釋的正確性；缺少獨立的忠實度驗證。",
+          "quote": "seems to be more a reflection of the GPT model itself rather than an evaluation of the explanations provided."
+        },
+        {
+          "paper_id": "01wMplF8TL",
+          "year": 2025,
+          "title": "INSTRUCTION-FOLLOWING LLMS FOR TIME SERIES PREDICTION: A TWO-STAGE MULTIMODAL APPROACH",
+          "accepted": false,
+          "avg_score": 4.5,
+          "summary_zh": "評審質疑資料集依評估指令設計，可能造成循環評估；另一位評審也詢問合成文字與預測目標之間是否存在資料洩漏。",
+          "quote": "the evaluation datasets have been tailored from existing datasets based on the training instructions intended for evaluation"
+        }
+      ]
+    },
+    {
+      "tag": "overclaiming_or_unsupported_claims",
+      "label_zh": "宣稱過度／證據不足",
+      "total": 5582,
+      "fatal_count": 539,
+      "accepted": 1655,
+      "rejected": 3927,
+      "survival_rate": 29.6,
+      "examples": [
+        {
+          "paper_id": "014CgNPAGy",
+          "year": 2024,
+          "title": "On the Role of Momentum in the Implicit Bias of Gradient Descent for Diagonal Linear Networks",
+          "accepted": false,
+          "avg_score": 4.75,
+          "summary_zh": "評審質疑對動量相關文獻的缺失性宣稱，並認為尚未釐清動量的隱式偏差是否優於採用較小初始化的 GD。",
+          "quote": "isn't the implicit bias of HB/NAG always achieved by GD with a  smaller initialization scale?"
+        },
+        {
+          "paper_id": "01Yi8rzoNs",
+          "year": 2024,
+          "title": "Visual Chain of Thought: Bridging Logical Gaps with Multimodal Infillings",
+          "accepted": false,
+          "avg_score": 4.25,
+          "summary_zh": "動態停止與可解釋性主張缺乏充分支持：評審指出實務上固定深度最佳，且不清楚生成圖像究竟解釋了哪個模型的預測。",
+          "quote": "the authors admit that a fixed depth is the best in practice, which eliminates the advantages claimed before"
+        },
+        {
+          "paper_id": "01ep65umEr",
+          "year": 2024,
+          "title": "TeLLMe what you see: Using LLMs to Explain Neurons in Vision Models",
+          "accepted": false,
+          "avg_score": 5.25,
+          "summary_zh": "評審質疑文字解釋相較直接觀察高活化影像的額外價值，以及單一神經元解釋能否支持理解模型決策的主張。",
+          "quote": "LLM doesn’t provide more information than the visual cue."
+        },
+        {
+          "paper_id": "030cjlZm4a",
+          "year": 2024,
+          "title": "Learning Predictive Checklists with Probabilistic Logic Programming",
+          "accepted": false,
+          "avg_score": 5.67,
+          "summary_zh": "核心爭議是可解釋性缺乏可信證據：三位評審都質疑學得的概念或檢查項是否真能被人理解；影像概念的解讀亦可能受不可靠的顯著圖及已知標籤關係影響。",
+          "quote": "Concepts learned from images seem not human-interpretable if looking at the example in Figure 3."
+        }
+      ]
+    },
+    {
+      "tag": "clarity_writing_or_presentation",
+      "label_zh": "寫作清晰度與表達結構問題",
+      "total": 4520,
+      "fatal_count": 371,
+      "accepted": 1730,
+      "rejected": 2790,
+      "survival_rate": 38.3,
+      "examples": [
+        {
+          "paper_id": "0074qaufB6",
+          "year": 2024,
+          "title": "InfoNet: Missing Information Retrieval in Multi-Stream Sensing Systems",
+          "accepted": false,
+          "avg_score": 3.0,
+          "summary_zh": "一位評審認為縮寫過度使用嚴重妨礙閱讀，但另一位評審則稱讚論文寫作清晰，屬於有分歧的呈現問題。",
+          "quote": "The paper becomes almost unreadable with the extreme overuse of acronyms throughout the manuscript."
+        },
+        {
+          "paper_id": "04TRw4pYSV",
+          "year": 2025,
+          "title": "Dual-Modality Guided Prompt for Continual Learning of Large Multimodal Models",
+          "accepted": false,
+          "avg_score": 3.5,
+          "summary_zh": "方法與符號定義不清，包括提示選擇、原型與投影維度，使評審難以評估方法正確性及貢獻。",
+          "quote": "It requires a substantial revision before one can properly evaluate its soundness and contribution."
+        },
+        {
+          "paper_id": "09FiNmvNMw",
+          "year": 2025,
+          "title": "Divide and Translate: Compositional First-Order Logic Translation and Verification for Complex Logical Reasoning",
+          "accepted": true,
+          "avg_score": 5.67,
+          "summary_zh": "方法形式化與消融說明不夠易讀，執行率和執行準確率的定義及改善來源也需釐清。",
+          "quote": "The ablations in Table 3 need to be explained more clearly and then discussed."
+        },
+        {
+          "paper_id": "09TI1yUo9K",
+          "year": 2025,
+          "title": "Noise is More Than Just Interference: Information Infusion Networks for Anomaly Detection",
+          "accepted": false,
+          "avg_score": 4.5,
+          "summary_zh": "核心概念「prior noise」未明確定義，噪聲注入方式及各組件如何緩解類內差異也缺乏清楚說明。",
+          "quote": "The definition of 'prior noise' is missing."
+        }
+      ]
+    },
+    {
+      "tag": "scalability_or_compute_overhead",
+      "label_zh": "擴展性或算力開銷過高",
+      "total": 4495,
+      "fatal_count": 292,
+      "accepted": 1856,
+      "rejected": 2639,
+      "survival_rate": 41.3,
+      "examples": [
+        {
+          "paper_id": "00SnKBGTsz",
+          "year": 2025,
+          "title": "DataEnvGym: Data Generation Agents in Teacher Environments with Student Feedback",
+          "accepted": true,
+          "avg_score": 7.5,
+          "summary_zh": "實驗使用的資料集與模型相對較小，大規模設定下的生成與訓練成本尚不明確。",
+          "quote": "The experiments are conducted with relatively small datasets and models."
+        },
+        {
+          "paper_id": "02Od16GFRW",
+          "year": 2025,
+          "title": "Ensembles provably learn equivariance through data augmentation",
+          "accepted": false,
+          "avg_score": 5.0,
+          "summary_zh": "理論保證依賴無限規模集成，而評審指出獲得良好等變性可能需要超過千個模型，有限集成的誤差與實用性不明。",
+          "quote": "we need over 1000 models to get good equivariant results."
+        },
+        {
+          "paper_id": "02f3mUtqnM",
+          "year": 2024,
+          "title": "Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing",
+          "accepted": true,
+          "avg_score": 5.75,
+          "summary_zh": "每組模型都需訓練路由器，可能增加部署成本；評審也質疑路由開銷對實際成本優勢的影響是否經實證驗證。",
+          "quote": "for each LLM pair, a router is required to be trained which might be a costly undertaking in a production environment"
+        },
+        {
+          "paper_id": "02haSpO453",
+          "year": 2025,
+          "title": "VILA-U: a Unified Foundation Model Integrating Visual Understanding and Generation",
+          "accepted": true,
+          "avg_score": 6.5,
+          "summary_zh": "較低計算複雜度的主張缺乏實驗支持，也沒有同等效能下的訓練時間或計算量比較。",
+          "quote": "the claim of lower complexity requires experimental support."
+        }
+      ]
+    },
+    {
+      "tag": "reproducibility_or_hyperparameters",
+      "label_zh": "可重現性或超參數敏感",
+      "total": 2519,
+      "fatal_count": 99,
+      "accepted": 988,
+      "rejected": 1531,
+      "survival_rate": 39.2,
+      "examples": [
+        {
+          "paper_id": "029hDSVoXK",
+          "year": 2025,
+          "title": "Dynamic Neural Fortresses: An Adaptive Shield for Model Extraction Defense",
+          "accepted": true,
+          "avg_score": 6.8,
+          "summary_zh": "退出閾值的選擇說明不足，評審建議分析閾值與熵權重等超參數的影響。",
+          "quote": "However the choice of thresholds is only briefly discussed."
+        },
+        {
+          "paper_id": "02Ug9N8DCI",
+          "year": 2024,
+          "title": "GateLoop: Fully Data-Controlled Linear Recurrence for Sequence Modeling",
+          "accepted": false,
+          "avg_score": 3.5,
+          "summary_zh": "唯一的語言建模結果被質疑異常強，且缺少模型尺寸、學習率、批次大小與序列長度等足以查證的細節。",
+          "quote": "As this is the only experiment, can you provide more details?"
+        },
+        {
+          "paper_id": "030cjlZm4a",
+          "year": 2024,
+          "title": "Learning Predictive Checklists with Probabilistic Logic Programming",
+          "accepted": false,
+          "avg_score": 5.67,
+          "summary_zh": "正則化權重、概念數量、閾值及網路架構等超參數眾多，缺少選擇指引。",
+          "quote": "The authors should provide some guidance on how to choose these hyperparameters."
+        },
+        {
+          "paper_id": "04qx93Viwj",
+          "year": 2025,
+          "title": "Holistically Evaluating the Environmental Impact of Creating Language Models",
+          "accepted": true,
+          "avg_score": 7.33,
+          "summary_zh": "硬體製造與用水估算依賴假設及廠商特定數據，部分計算步驟是否足以供他人複現仍不明確。",
+          "quote": "I am not 100% certain if all the steps can be followed by others."
+        }
+      ]
+    },
+    {
+      "tag": "ethics_safety_or_limitations",
+      "label_zh": "倫理安全或限制揭露不足",
+      "total": 367,
+      "fatal_count": 34,
+      "accepted": 171,
+      "rejected": 196,
+      "survival_rate": 46.6,
+      "examples": [
+        {
+          "paper_id": "0BqyZSWfzo",
+          "year": 2024,
+          "title": "One-shot Empirical Privacy Estimation for Federated Learning",
+          "accepted": true,
+          "avg_score": 8.0,
+          "summary_zh": "以金絲雀更新取代真實客戶端更新，可能損害模型效用與客戶端資料代表性，在異質資料下尤其可能引發公平性問題。",
+          "quote": "but this would destroy the representation of such clients and problematic, especially, in data heterogenous settings."
+        },
+        {
+          "paper_id": "0NvSMb7xgC",
+          "year": 2025,
+          "title": "Auditing Predictive Models for Intersectional Biases",
+          "accepted": false,
+          "avg_score": 4.75,
+          "summary_zh": "審稿人要求討論以受保護類別估計傾向分數可能隱含的處置變數詮釋，及其在公平性文獻中的爭議。",
+          "quote": "This assumes (implicitly) that the protected group can be seen as a treatment variable"
+        },
+        {
+          "paper_id": "0T49QbSOho",
+          "year": 2025,
+          "title": "Regret-Optimal List Replicable Bandit Learning: Matching Upper and Lower Bounds",
+          "accepted": true,
+          "avg_score": 6.25,
+          "summary_zh": "安全關鍵應用的動機受到質疑：即使高機率下可能軌跡數有限，若不知道問題實例，仍無法預先得知這些軌跡。",
+          "quote": "these possible traces cannot be known without exact knowledge of the problem instance"
+        },
+        {
+          "paper_id": "0UO1mH3Iwv",
+          "year": 2025,
+          "title": "Edge-aware Image Smoothing with Relative Wavelet Domain Representation",
+          "accepted": true,
+          "avg_score": 6.0,
+          "summary_zh": "方法的失效情境、穩健性與參數敏感度分析不足。",
+          "quote": "In which scenarios might it fail? Additionally, how sensitive is the algorithm to parameter changes?"
+        }
+      ]
+    }
+  ],
+  "strategies": [
+    {
+      "tag": "added_new_baseline_comparison",
+      "label_zh": "補齊強基線對比實驗",
+      "total": 12686,
+      "accepted": 3429,
+      "rejected": 9257,
+      "accept_rate": 27.0,
+      "borderline_total": 12234,
+      "borderline_accept_rate": 27.4
+    },
+    {
+      "tag": "added_targeted_ablation",
+      "label_zh": "補做針對性消融實驗",
+      "total": 12398,
+      "accepted": 3594,
+      "rejected": 8804,
+      "accept_rate": 29.0,
+      "borderline_total": 11949,
+      "borderline_accept_rate": 29.2
+    },
+    {
+      "tag": "added_new_dataset_or_scale_eval",
+      "label_zh": "擴增資料集或大尺度驗證",
+      "total": 9632,
+      "accepted": 3019,
+      "rejected": 6613,
+      "accept_rate": 31.3,
+      "borderline_total": 9265,
+      "borderline_accept_rate": 31.6
+    },
+    {
+      "tag": "clarified_novelty_and_positioning",
+      "label_zh": "釐清核心貢獻與文獻定位",
+      "total": 7981,
+      "accepted": 2453,
+      "rejected": 5528,
+      "accept_rate": 30.7,
+      "borderline_total": 7724,
+      "borderline_accept_rate": 31.1
+    },
+    {
+      "tag": "strengthened_theoretical_proof_or_analysis",
+      "label_zh": "強化理論推導與嚴謹分析",
+      "total": 5849,
+      "accepted": 1827,
+      "rejected": 4022,
+      "accept_rate": 31.2,
+      "borderline_total": 5643,
+      "borderline_accept_rate": 31.2
+    },
+    {
+      "tag": "rewrote_and_improved_clarity",
+      "label_zh": "重寫結構並修正敘述模糊處",
+      "total": 2597,
+      "accepted": 1279,
+      "rejected": 1318,
+      "accept_rate": 49.2,
+      "borderline_total": 2479,
+      "borderline_accept_rate": 49.1
+    },
+    {
+      "tag": "moderated_claims_and_added_limitations",
+      "label_zh": "適度收斂主張並坦誠侷限",
+      "total": 2483,
+      "accepted": 1157,
+      "rejected": 1326,
+      "accept_rate": 46.6,
+      "borderline_total": 2391,
+      "borderline_accept_rate": 46.5
+    },
+    {
+      "tag": "addressed_compute_or_efficiency_concern",
+      "label_zh": "補充效率與算力開銷實測",
+      "total": 2026,
+      "accepted": 919,
+      "rejected": 1107,
+      "accept_rate": 45.4,
+      "borderline_total": 1958,
+      "borderline_accept_rate": 45.0
+    },
+    {
+      "tag": "insufficient_or_evasive_response",
+      "label_zh": "回應避重就輕或未補關鍵證據",
+      "total": 3,
+      "accepted": 0,
+      "rejected": 3,
+      "accept_rate": 0.0,
+      "borderline_total": 3,
+      "borderline_accept_rate": 0.0
+    },
+    {
+      "tag": "none_visible",
+      "label_zh": "未見顯著返修槓桿",
+      "total": 3,
+      "accepted": 1,
+      "rejected": 2,
+      "accept_rate": 33.3,
+      "borderline_total": 2,
+      "borderline_accept_rate": 50.0
+    }
+  ],
+  "score_curve": [
+    {
+      "bucket": "1.0",
+      "total": 13,
+      "accepted": 0,
+      "accept_rate": 0.0
+    },
+    {
+      "bucket": "1.5",
+      "total": 44,
+      "accepted": 0,
+      "accept_rate": 0.0
+    },
+    {
+      "bucket": "2.0",
+      "total": 73,
+      "accepted": 0,
+      "accept_rate": 0.0
+    },
+    {
+      "bucket": "2.5",
+      "total": 297,
+      "accepted": 0,
+      "accept_rate": 0.0
+    },
+    {
+      "bucket": "3.0",
+      "total": 831,
+      "accepted": 0,
+      "accept_rate": 0.0
+    },
+    {
+      "bucket": "3.5",
+      "total": 1294,
+      "accepted": 1,
+      "accept_rate": 0.1
+    },
+    {
+      "bucket": "4.0",
+      "total": 2524,
+      "accepted": 13,
+      "accept_rate": 0.5
+    },
+    {
+      "bucket": "4.5",
+      "total": 1715,
+      "accepted": 13,
+      "accept_rate": 0.8
+    },
+    {
+      "bucket": "5.0",
+      "total": 3212,
+      "accepted": 184,
+      "accept_rate": 5.7
+    },
+    {
+      "bucket": "5.5",
+      "total": 1835,
+      "accepted": 372,
+      "accept_rate": 20.3
+    },
+    {
+      "bucket": "6.0",
+      "total": 3282,
+      "accepted": 2079,
+      "accept_rate": 63.3
+    },
+    {
+      "bucket": "6.5",
+      "total": 1451,
+      "accepted": 1322,
+      "accept_rate": 91.1
+    },
+    {
+      "bucket": "7.0",
+      "total": 1218,
+      "accepted": 1152,
+      "accept_rate": 94.6
+    },
+    {
+      "bucket": "7.5",
+      "total": 551,
+      "accepted": 543,
+      "accept_rate": 98.5
+    },
+    {
+      "bucket": "8.0",
+      "total": 223,
+      "accepted": 220,
+      "accept_rate": 98.7
+    },
+    {
+      "bucket": "8.5",
+      "total": 20,
+      "accepted": 20,
+      "accept_rate": 100.0
+    },
+    {
+      "bucket": "9.0",
+      "total": 8,
+      "accepted": 8,
+      "accept_rate": 100.0
+    }
+  ],
+  "by_year": {
+    "2024": {
+      "stats": {
+        "total_papers": 7193,
+        "accepted": 2247,
+        "rejected": 4946,
+        "accept_rate": 31.2,
+        "borderline_papers": 6913,
+        "borderline_accepted": 2165,
+        "borderline_accept_rate": 31.3
+      },
+      "archetypes": {
+        "contested_accept": 360,
+        "borderline_accept": 1172,
+        "strong_accept": 715,
+        "contested_reject": 1523,
+        "borderline_reject": 2439,
+        "clear_reject": 984
+      },
+      "domains": [
+        {
+          "domain": "Multimodal & Vision",
+          "total": 1235,
+          "accepted": 353,
+          "rejected": 882,
+          "accept_rate": 28.6,
+          "borderline_total": 1193,
+          "borderline_accept_rate": 28.5,
+          "avg_score": 5.12
+        },
+        {
+          "domain": "Trustworthy & Safety",
+          "total": 943,
+          "accepted": 235,
+          "rejected": 708,
+          "accept_rate": 24.9,
+          "borderline_total": 902,
+          "borderline_accept_rate": 25.5,
+          "avg_score": 4.96
+        },
+        {
+          "domain": "RL & Control",
+          "total": 863,
+          "accepted": 278,
+          "rejected": 585,
+          "accept_rate": 32.2,
+          "borderline_total": 826,
+          "borderline_accept_rate": 32.8,
+          "avg_score": 5.12
+        },
+        {
+          "domain": "Theory & Optimization",
+          "total": 862,
+          "accepted": 305,
+          "rejected": 557,
+          "accept_rate": 35.4,
+          "borderline_total": 830,
+          "borderline_accept_rate": 35.2,
+          "avg_score": 5.3
+        },
+        {
+          "domain": "LLM & Alignment",
+          "total": 551,
+          "accepted": 219,
+          "rejected": 332,
+          "accept_rate": 39.7,
+          "borderline_total": 535,
+          "borderline_accept_rate": 40.0,
+          "avg_score": 5.4
+        },
+        {
+          "domain": "Efficiency & Systems",
+          "total": 550,
+          "accepted": 171,
+          "rejected": 379,
+          "accept_rate": 31.1,
+          "borderline_total": 535,
+          "borderline_accept_rate": 30.8,
+          "avg_score": 5.18
+        },
+        {
+          "domain": "Graph & Geometric ML",
+          "total": 536,
+          "accepted": 152,
+          "rejected": 384,
+          "accept_rate": 28.4,
+          "borderline_total": 513,
+          "borderline_accept_rate": 28.8,
+          "avg_score": 5.06
+        },
+        {
+          "domain": "Generative & Diffusion",
+          "total": 528,
+          "accepted": 205,
+          "rejected": 323,
+          "accept_rate": 38.8,
+          "borderline_total": 508,
+          "borderline_accept_rate": 38.0,
+          "avg_score": 5.34
+        },
+        {
+          "domain": "Science & Bio ML",
+          "total": 506,
+          "accepted": 151,
+          "rejected": 355,
+          "accept_rate": 29.8,
+          "borderline_total": 474,
+          "borderline_accept_rate": 30.2,
+          "avg_score": 4.97
+        },
+        {
+          "domain": "Other ML",
+          "total": 397,
+          "accepted": 98,
+          "rejected": 299,
+          "accept_rate": 24.7,
+          "borderline_total": 381,
+          "borderline_accept_rate": 24.4,
+          "avg_score": 4.93
+        },
+        {
+          "domain": "Agents & Reasoning",
+          "total": 222,
+          "accepted": 80,
+          "rejected": 142,
+          "accept_rate": 36.0,
+          "borderline_total": 216,
+          "borderline_accept_rate": 35.2,
+          "avg_score": 5.36
+        }
+      ],
+      "concerns": [
+        {
+          "tag": "weak_or_missing_baselines",
+          "label_zh": "基線模型偏弱或缺失",
+          "total": 4533,
+          "fatal_count": 945,
+          "accepted": 1247,
+          "rejected": 3286,
+          "survival_rate": 27.5,
+          "examples": [
+            {
+              "paper_id": "c9xsaASm9L",
+              "year": 2024,
+              "title": "Enhancing Neural Training via a Correlated Dynamics Model",
+              "accepted": true,
+              "avg_score": 6.5,
+              "summary_zh": "聯邦學習實驗僅比較兩個通訊效率基線，評審要求納入較新的方法；另一位評審也建議擴充 CMD 與剪枝等方法的比較。",
+              "quote": "More recent SOTA methods need to be taken into account."
+            },
+            {
+              "paper_id": "icTZCUbtD6",
+              "year": 2024,
+              "title": "Dissecting Sample Hardness: A Fine-Grained Analysis of Hardness Characterization Methods for Data-Centric AI",
+              "accepted": true,
+              "avg_score": 6.2,
+              "summary_zh": "缺少不使用 HCM 的訓練基線，包括保留相同污染程度，以及移除污染樣本後僅用簡單樣本訓練的比較。",
+              "quote": "a baseline of training models without HCMs is missing."
+            },
+            {
+              "paper_id": "jsvvPVVzwf",
+              "year": 2024,
+              "title": "What Makes a Good Prune? Maximal Unstructured Pruning for Maximal Cosine Similarity",
+              "accepted": true,
+              "avg_score": 5.0,
+              "summary_zh": "比較主要限於隨機剪枝與 L1 剪枝，缺少權重回溯、學習率回溯及漸進式幅值剪枝等強基線。",
+              "quote": "This work lacks necessary comparisons with SOTA pruning approaches, such as Weight rewinding [1], Learning rate rewinding [2], and Gradual magnitude pruning"
+            },
+            {
+              "paper_id": "l1U6sEgYkb",
+              "year": 2024,
+              "title": "DV-3DLane: End-to-end Multi-modal 3D Lane Detection with Dual-view Representation",
+              "accepted": true,
+              "avg_score": 6.2,
+              "summary_zh": "主要比較對象多為單相機方法，難以區分性能提升來自多模態輸入本身，還是所提出的融合架構；評審要求將多模態輸入引入既有方法進行公平比較。",
+              "quote": "Multimodal inputs should be introduced to some methods for a comparative performance evaluation."
+            }
+          ]
+        },
+        {
+          "tag": "missing_experiments_or_ablations",
+          "label_zh": "缺少消融或關鍵實驗",
+          "total": 4386,
+          "fatal_count": 730,
+          "accepted": 1321,
+          "rejected": 3065,
+          "survival_rate": 30.1,
+          "examples": [
+            {
+              "paper_id": "b3l0piOrGU",
+              "year": 2024,
+              "title": "Representation Deficiency in Masked Language Modeling",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "支持錄取的審稿人建議補測原始 BERT 的 80:10:10 遮罩設定，以檢驗有效秩觀察在該設定下是否成立。",
+              "quote": "Could you explore the effective rank of models using 80:10:10 masking technique (like Google's original BERT)?"
+            },
+            {
+              "paper_id": "c9xsaASm9L",
+              "year": 2024,
+              "title": "Enhancing Neural Training via a Correlated Dynamics Model",
+              "accepted": true,
+              "avg_score": 6.5,
+              "summary_zh": "圖 2 的效益不夠明確，評審要求延長訓練週期，以檢驗方法在較長訓練過程中的表現。",
+              "quote": "it would be helpful to see the results over a more extended range of epochs"
+            },
+            {
+              "paper_id": "fUtxNAKpdV",
+              "year": 2024,
+              "title": "Nougat: Neural Optical Understanding for Academic Documents",
+              "accepted": true,
+              "avg_score": 6.5,
+              "summary_zh": "評審希望看到 GROBID、Nougat-base 與 Nougat-small 的定性比較，尤其是數學公式辨識。",
+              "quote": "the results section is lacking a qualitative comparison between GROBID, Nougat-base and Nougat-small"
+            },
+            {
+              "paper_id": "jsvvPVVzwf",
+              "year": 2024,
+              "title": "What Makes a Good Prune? Maximal Unstructured Pruning for Maximal Cosine Similarity",
+              "accepted": true,
+              "avg_score": 5.0,
+              "summary_zh": "僅微調一個 epoch，尚未釐清較低餘弦相似度的模型經更長微調後能否恢復精度，也未充分檢驗微調後的相似度變化。",
+              "quote": "increasing the number of fine-tuning steps to see if the pruned models with lower cosine similarity can regain accuracy lost due to pruning."
+            }
+          ]
+        },
+        {
+          "tag": "limited_novelty_or_incremental",
+          "label_zh": "創新性受質疑／偏漸進式",
+          "total": 4206,
+          "fatal_count": 1095,
+          "accepted": 1059,
+          "rejected": 3147,
+          "survival_rate": 25.2,
+          "examples": [
+            {
+              "paper_id": "PJwAkg0z7h",
+              "year": 2024,
+              "title": "EasyTPP: Towards Open Benchmarking Temporal Point Processes",
+              "accepted": true,
+              "avg_score": 6.0,
+              "summary_zh": "兩位低分評審質疑軟體抽象與標準化框架缺乏足夠技術創新，並認為其貢獻是否符合 ICLR 門檻尚有疑問。",
+              "quote": "This paper lacks technical innovation. I don't think a software-level abstraction is a good fit for ICLR."
+            },
+            {
+              "paper_id": "b3l0piOrGU",
+              "year": 2024,
+              "title": "Representation Deficiency in Masked Language Modeling",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "一位審稿人認為有效秩分析與 ISOTROPY 接近，而 MAE-LM 架構與 Mask Later 相同，要求明確界定相對於既有工作的貢獻。",
+              "quote": "the model structure used in this paper is identical to the one used in Mask Later"
+            },
+            {
+              "paper_id": "fUtxNAKpdV",
+              "year": 2024,
+              "title": "Nougat: Neural Optical Understanding for Academic Documents",
+              "accepted": true,
+              "avg_score": 6.5,
+              "summary_zh": "評審質疑架構與表示方法缺乏新穎性，以及工作對機器學習社群的科學貢獻；支持者則重視資料建構與實用價值。",
+              "quote": "The lack of novelty in the model architecture’s methodology is a weakness."
+            },
+            {
+              "paper_id": "iI7hZSczxE",
+              "year": 2024,
+              "title": "Disentangling Time Series Representations via Contrastive Independence-of-Support on l-Variational Inference",
+              "accepted": true,
+              "avg_score": 5.67,
+              "summary_zh": "負面評審無法判定論文的核心貢獻是方法創新還是應用；正面評審則肯定將既有影像領域想法改造至時間序列。",
+              "quote": "the paper falls somewhere between methodological novelty and application"
+            }
+          ]
+        },
+        {
+          "tag": "generalization_or_dataset_scope",
+          "label_zh": "資料集覆蓋或泛化能力不足",
+          "total": 4123,
+          "fatal_count": 512,
+          "accepted": 1415,
+          "rejected": 2708,
+          "survival_rate": 34.3,
+          "examples": [
+            {
+              "paper_id": "fUtxNAKpdV",
+              "year": 2024,
+              "title": "Nougat: Neural Optical Understanding for Academic Documents",
+              "accepted": true,
+              "avg_score": 6.5,
+              "summary_zh": "結果限於英文資料，尚不清楚能否支援中文或日文等其他語言。",
+              "quote": "The reported results being limited to English data is a weakness."
+            },
+            {
+              "paper_id": "icTZCUbtD6",
+              "year": 2024,
+              "title": "Dissecting Sample Hardness: A Fine-Grained Analysis of Hardness Characterization Methods for Data-Centric AI",
+              "accepted": true,
+              "avg_score": 6.2,
+              "summary_zh": "主要視覺實驗依賴 MNIST 和 CIFAR-10；評審質疑結論能否推廣至更大、更複雜的資料集。另有評審提及兩個表格資料集，因此不能說整篇論文只有兩個資料集。",
+              "quote": "I'm afraid these learnings might not generalize to larger, more complex datasets."
+            },
+            {
+              "paper_id": "jsvvPVVzwf",
+              "year": 2024,
+              "title": "What Makes a Good Prune? Maximal Unstructured Pruning for Maximal Cosine Similarity",
+              "accepted": true,
+              "avg_score": 5.0,
+              "summary_zh": "實驗僅涵蓋 CIFAR-10，且架構範圍有限；多位評審質疑結論能否延伸至 ImageNet 等大型資料集或其他模型與任務。",
+              "quote": "pruning results on CIFAR-10 often are too easy and need more investigation at Tiny ImageNet and ImageNet scale"
+            },
+            {
+              "paper_id": "l1U6sEgYkb",
+              "year": 2024,
+              "title": "DV-3DLane: End-to-end Multi-modal 3D Lane Detection with Dual-view Representation",
+              "accepted": true,
+              "avg_score": 6.2,
+              "summary_zh": "評估僅涵蓋 OpenLane，跨資料集泛化仍不明確；評審建議測試其他資料集及不同車道形態。",
+              "quote": "Since the evaluation was only performed on OpenLane, it is difficult to check the generalizability of the proposed method."
+            }
+          ]
+        },
+        {
+          "tag": "theoretical_or_methodological_flaw",
+          "label_zh": "理論證明或方法設計漏洞",
+          "total": 3968,
+          "fatal_count": 1157,
+          "accepted": 1185,
+          "rejected": 2783,
+          "survival_rate": 29.9,
+          "examples": [
+            {
+              "paper_id": "b3l0piOrGU",
+              "year": 2024,
+              "title": "Representation Deficiency in Masked Language Modeling",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "反對的審稿人質疑定理 2.2 有未明示的架構假設，例如僅含注意力、沒有 MLP 與殘差層，因而影響理論對實際模型的適用性。",
+              "quote": "It seems that Theorem 2.2 is based on some unwritten assumptions"
+            },
+            {
+              "paper_id": "c9xsaASm9L",
+              "year": 2024,
+              "title": "Enhancing Neural Training via a Correlated Dynamics Model",
+              "accepted": true,
+              "avg_score": 6.5,
+              "summary_zh": "評審質疑方法所依賴的完美相關與仿射關係，能否支撐圖中實際呈現的不完美相關；假說本身也缺乏理論證據。",
+              "quote": "correlation between most of parameters tends to be less than 1.0, which does not satisfy the hypothesis behind the proposed method"
+            },
+            {
+              "paper_id": "icTZCUbtD6",
+              "year": 2024,
+              "title": "Dissecting Sample Hardness: A Fine-Grained Analysis of Hardness Characterization Methods for Data-Centric AI",
+              "accepted": true,
+              "avg_score": 6.2,
+              "summary_zh": "人工模擬的近端／遠端 OOD 與非典型樣本可能過於簡化，難以充分代表真實資料分布中的難度。",
+              "quote": "The Near OOD, far OOD, and the atypical perturbations used in the experiments are oversimplified in my opinion."
+            },
+            {
+              "paper_id": "jsvvPVVzwf",
+              "year": 2024,
+              "title": "What Makes a Good Prune? Maximal Unstructured Pruning for Maximal Cosine Similarity",
+              "accepted": true,
+              "avg_score": 5.0,
+              "summary_zh": "核心爭議是權重餘弦相似度是否能代表功能相似度或最佳剪枝；L1 剪枝對該指標的最優性，也不保證微調後的網路表現最優。",
+              "quote": "similar (combination of) parameters of parent and pruned networks do not necessarily mean that the pruned network is the optimally pruned network."
+            }
+          ]
+        },
+        {
+          "tag": "overclaiming_or_unsupported_claims",
+          "label_zh": "宣稱過度／證據不足",
+          "total": 2226,
+          "fatal_count": 221,
+          "accepted": 651,
+          "rejected": 1575,
+          "survival_rate": 29.2,
+          "examples": [
+            {
+              "paper_id": "b3l0piOrGU",
+              "year": 2024,
+              "title": "Representation Deficiency in Masked Language Modeling",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "從預訓練時的表示缺陷推論微調時需要從頭學習、增加過擬合風險或浪費容量，尚缺充分論證；無遮罩輸入的較高秩也使該推論受到質疑。",
+              "quote": "Thus I don’t think this argument is substantiated."
+            },
+            {
+              "paper_id": "iI7hZSczxE",
+              "year": 2024,
+              "title": "Disentangling Time Series Representations via Contrastive Independence-of-Support on l-Variational Inference",
+              "accepted": true,
+              "avg_score": 5.67,
+              "summary_zh": "評審質疑僅靠 VAE 的 KL 正則化即可達成解纏結的表述，因其需要額外假設與條件。",
+              "quote": "which is not necessarily true without certain strong assumptions and underlying conditions."
+            },
+            {
+              "paper_id": "icTZCUbtD6",
+              "year": 2024,
+              "title": "Dissecting Sample Hardness: A Fine-Grained Analysis of Hardness Characterization Methods for Data-Centric AI",
+              "accepted": true,
+              "avg_score": 6.2,
+              "summary_zh": "實務建議似乎預設已知難度類型且只有單一類型，評審認為這不符合實務情境，削弱建議的適用性。",
+              "quote": "there is the underlying assumption that the hardness type is known and coming from only one type."
+            },
+            {
+              "paper_id": "otU31x3fus",
+              "year": 2024,
+              "title": "Advancing the Lower Bounds: an Accelerated, Stochastic, Second-order Method with Optimal Adaptation to Inexactness",
+              "accepted": true,
+              "avg_score": 5.25,
+              "summary_zh": "收斂率比較採用的無偏梯度假設與被比較工作不同，表格可能造成不公平或誤導性的印象。",
+              "quote": "Your result is based on the asssumption of unbiased gradients. The rate by Agafonov does not have this assumption."
+            }
+          ]
+        },
+        {
+          "tag": "clarity_writing_or_presentation",
+          "label_zh": "寫作清晰度與表達結構問題",
+          "total": 1842,
+          "fatal_count": 132,
+          "accepted": 703,
+          "rejected": 1139,
+          "survival_rate": 38.2,
+          "examples": [
+            {
+              "paper_id": "PJwAkg0z7h",
+              "year": 2024,
+              "title": "EasyTPP: Towards Open Benchmarking Temporal Point Processes",
+              "accepted": true,
+              "avg_score": 6.0,
+              "summary_zh": "系統設計、介面與實驗想展示的重點描述不清，削弱了基準貢獻的說服力。",
+              "quote": "The description of the system design and interface lacks details."
+            },
+            {
+              "paper_id": "c9xsaASm9L",
+              "year": 2024,
+              "title": "Enhancing Neural Training via a Correlated Dynamics Model",
+              "accepted": true,
+              "avg_score": 6.5,
+              "summary_zh": "評審認為 CMD 的設計與實作說明不足，且缺少對圖中 DMD 比較對象的介紹；另有圖軸與線上 CMD 符號不清楚的問題。",
+              "quote": "A more detailed explanation and justification of the CMD algorithm's design and implementation are necessary"
+            },
+            {
+              "paper_id": "iI7hZSczxE",
+              "year": 2024,
+              "title": "Disentangling Time Series Representations via Contrastive Independence-of-Support on l-Variational Inference",
+              "accepted": true,
+              "avg_score": 5.67,
+              "summary_zh": "一位評審認為論文組織、問題設定、符號與主要貢獻均不清楚；另一位正面評審也要求改善可讀性。",
+              "quote": "The paper lacks proper organization and has a tendency to include some unproven (or wrong) claims."
+            },
+            {
+              "paper_id": "otU31x3fus",
+              "year": 2024,
+              "title": "Advancing the Lower Bounds: an Accelerated, Stochastic, Second-order Method with Optimal Adaptation to Inexactness",
+              "accepted": true,
+              "avg_score": 5.25,
+              "summary_zh": "多位評審認為演算法設計、參數選擇與估計序列技巧欠缺直觀解釋，影響理解。",
+              "quote": "The paper lacks an intuitive explanation of the proposed algorithm."
+            }
+          ]
+        },
+        {
+          "tag": "scalability_or_compute_overhead",
+          "label_zh": "擴展性或算力開銷過高",
+          "total": 1629,
+          "fatal_count": 107,
+          "accepted": 655,
+          "rejected": 974,
+          "survival_rate": 40.2,
+          "examples": [
+            {
+              "paper_id": "fUtxNAKpdV",
+              "year": 2024,
+              "title": "Nougat: Neural Optical Understanding for Academic Documents",
+              "accepted": true,
+              "avg_score": 6.5,
+              "summary_zh": "兩種模型規模的訓練與推論時間、效能收益及能耗比較不足。",
+              "quote": "the article does not provide a comprehensive comparison of these architectures"
+            },
+            {
+              "paper_id": "otU31x3fus",
+              "year": 2024,
+              "title": "Advancing the Lower Bounds: an Accelerated, Stochastic, Second-order Method with Optimal Adaptation to Inexactness",
+              "accepted": true,
+              "avg_score": 5.25,
+              "summary_zh": "方法包含額外的最佳化子問題；評審質疑其實作可行性及相較既有方法的運算時間。",
+              "quote": "The algorithm of step 4 also includes another optimization problem."
+            },
+            {
+              "paper_id": "qr4ECbGcSj",
+              "year": 2024,
+              "title": "On the Expressivity of Objective-Specification Formalisms in Reinforcement Learning",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "缺少不同形式系統的可處理性比較，限制研究者與實務工作者據此選擇方法。",
+              "quote": "there is no tractability comparison among various formalisms"
+            },
+            {
+              "paper_id": "tplXNcHZs1",
+              "year": 2024,
+              "title": "Diffusion Posterior Sampling for Linear Inverse Problem Solving: A Filtering Perspective",
+              "accepted": true,
+              "avg_score": 6.25,
+              "summary_zh": "多位評審要求執行時間或函數評估次數分析，並關注多粒子計算成本及其隨粒子數的增長。",
+              "quote": "FPS-SMC, which uses multiple particles, requires considerably heavy computational cost."
+            }
+          ]
+        },
+        {
+          "tag": "reproducibility_or_hyperparameters",
+          "label_zh": "可重現性或超參數敏感",
+          "total": 940,
+          "fatal_count": 34,
+          "accepted": 365,
+          "rejected": 575,
+          "survival_rate": 38.8,
+          "examples": [
+            {
+              "paper_id": "PJwAkg0z7h",
+              "year": 2024,
+              "title": "EasyTPP: Towards Open Benchmarking Temporal Point Processes",
+              "accepted": true,
+              "avg_score": 6.0,
+              "summary_zh": "評審要求提供精確結果與信賴界限，另有評審指出 Hawkes 基線的核函數及激發矩陣設定未交代。",
+              "quote": "For reproducibility purposes, it would be useful to the community to know the exact accuracy values (and confidence bounds) from the various methods."
+            },
+            {
+              "paper_id": "ozX92bu8VA",
+              "year": 2024,
+              "title": "The Truth is in There: Improving Reasoning in Language Models with Layer-Selective Rank Reduction",
+              "accepted": true,
+              "avg_score": 7.0,
+              "summary_zh": "主要結果表未列出搜尋所得的壓縮層與縮減後秩，使讀者難以驗證及重現所選配置。",
+              "quote": "The authors do not provide the final search results of rank reduction, i.e. the layers selected for compressing and the reduced rank"
+            },
+            {
+              "paper_id": "3UWuFoksGb",
+              "year": 2024,
+              "title": "Learning Planning Abstractions from Language",
+              "accepted": true,
+              "avg_score": 5.5,
+              "summary_zh": "缺少程式碼、超參數與調參細節，且演算法描述與補充材料不足，使結果難以重現。",
+              "quote": "There is no available code, no experiment details (chosen hyperparameters, tuning) about the algorithm or the baselines"
+            },
+            {
+              "paper_id": "3ZqKxMHcAg",
+              "year": 2024,
+              "title": "Evaluating Language Model Agency Through Negotiations",
+              "accepted": true,
+              "avg_score": 5.33,
+              "summary_zh": "閉源 API 模型可能在實驗期間更新，導致跨實驗比較及重現性存疑；評審亦擔憂成本影響統計有效性。",
+              "quote": "these models undergo continuous improvement, meaning you might've been comparing different models across different experiments"
+            }
+          ]
+        },
+        {
+          "tag": "ethics_safety_or_limitations",
+          "label_zh": "倫理安全或限制揭露不足",
+          "total": 137,
+          "fatal_count": 11,
+          "accepted": 54,
+          "rejected": 83,
+          "survival_rate": 39.4,
+          "examples": [
+            {
+              "paper_id": "zzqn5G9fjn",
+              "year": 2024,
+              "title": "Breaking Physical and Linguistic Borders: Multilingual Federated Prompt Tuning for Low-Resource Languages",
+              "accepted": true,
+              "avg_score": 4.25,
+              "summary_zh": "隱私保護是核心主張，但評審指出缺少隱私風險或本地資料記憶程度的實證。",
+              "quote": "There is no reported evidence that privacy is actually preserved."
+            },
+            {
+              "paper_id": "PCm1oT8pZI",
+              "year": 2024,
+              "title": "Safe and Robust Watermark Injection with a Single OoD Image",
+              "accepted": true,
+              "avg_score": 5.75,
+              "summary_zh": "以單張 OoD 圖像增強樣本進行驗證，可能被對手透過 OoD 偵測拒絕查詢；適應性防禦尚待討論。",
+              "quote": "the adversary may simply reject the query of OOD samples to reject the ownership verification process"
+            },
+            {
+              "paper_id": "e2YOVTenU9",
+              "year": 2024,
+              "title": "ArchLock: Locking DNN Transferability at the Architecture Level with a Zero-Cost Binary Predictor",
+              "accepted": true,
+              "avg_score": 5.67,
+              "summary_zh": "負評評審質疑公開模型參數後防止微調的實際動機，並認為「任務」的定義及保護情境不夠明確。",
+              "quote": "If you want to prevent others from fine-tuning a NN, why even release its parameters to begin with?"
+            },
+            {
+              "paper_id": "gmg7t8b4s0",
+              "year": 2024,
+              "title": "Can LLMs Keep a Secret? Testing  Privacy  Implications of Language Models  via Contextual Integrity Theory",
+              "accepted": true,
+              "avg_score": 6.25,
+              "summary_zh": "論文未充分討論樣本量偏小及效能指標可能產生誤導等研究限制。",
+              "quote": "no discussion of limitations of study (i.e. small samples sizes), and how the performance metrics might be misleading"
+            }
+          ]
+        }
+      ],
+      "strategies": [
+        {
+          "tag": "added_new_baseline_comparison",
+          "label_zh": "補齊強基線對比實驗",
+          "total": 4887,
+          "accepted": 1341,
+          "rejected": 3546,
+          "accept_rate": 27.4,
+          "borderline_total": 4714,
+          "borderline_accept_rate": 27.6
+        },
+        {
+          "tag": "added_targeted_ablation",
+          "label_zh": "補做針對性消融實驗",
+          "total": 4846,
+          "accepted": 1434,
+          "rejected": 3412,
+          "accept_rate": 29.6,
+          "borderline_total": 4665,
+          "borderline_accept_rate": 29.6
+        },
+        {
+          "tag": "added_new_dataset_or_scale_eval",
+          "label_zh": "擴增資料集或大尺度驗證",
+          "total": 3628,
+          "accepted": 1129,
+          "rejected": 2499,
+          "accept_rate": 31.1,
+          "borderline_total": 3485,
+          "borderline_accept_rate": 31.2
+        },
+        {
+          "tag": "clarified_novelty_and_positioning",
+          "label_zh": "釐清核心貢獻與文獻定位",
+          "total": 3158,
+          "accepted": 918,
+          "rejected": 2240,
+          "accept_rate": 29.1,
+          "borderline_total": 3046,
+          "borderline_accept_rate": 29.5
+        },
+        {
+          "tag": "strengthened_theoretical_proof_or_analysis",
+          "label_zh": "強化理論推導與嚴謹分析",
+          "total": 2482,
+          "accepted": 776,
+          "rejected": 1706,
+          "accept_rate": 31.3,
+          "borderline_total": 2385,
+          "borderline_accept_rate": 31.4
+        },
+        {
+          "tag": "moderated_claims_and_added_limitations",
+          "label_zh": "適度收斂主張並坦誠侷限",
+          "total": 901,
+          "accepted": 393,
+          "rejected": 508,
+          "accept_rate": 43.6,
+          "borderline_total": 862,
+          "borderline_accept_rate": 43.5
+        },
+        {
+          "tag": "rewrote_and_improved_clarity",
+          "label_zh": "重寫結構並修正敘述模糊處",
+          "total": 893,
+          "accepted": 394,
+          "rejected": 499,
+          "accept_rate": 44.1,
+          "borderline_total": 834,
+          "borderline_accept_rate": 44.0
+        },
+        {
+          "tag": "addressed_compute_or_efficiency_concern",
+          "label_zh": "補充效率與算力開銷實測",
+          "total": 756,
+          "accepted": 335,
+          "rejected": 421,
+          "accept_rate": 44.3,
+          "borderline_total": 727,
+          "borderline_accept_rate": 43.3
+        },
+        {
+          "tag": "none_visible",
+          "label_zh": "未見顯著返修槓桿",
+          "total": 1,
+          "accepted": 0,
+          "rejected": 1,
+          "accept_rate": 0.0,
+          "borderline_total": 0,
+          "borderline_accept_rate": 0.0
+        }
+      ],
+      "score_curve": [
+        {
+          "bucket": "1.0",
+          "total": 7,
+          "accepted": 0,
+          "accept_rate": 0.0
+        },
+        {
+          "bucket": "1.5",
+          "total": 26,
+          "accepted": 0,
+          "accept_rate": 0.0
+        },
+        {
+          "bucket": "2.0",
+          "total": 19,
+          "accepted": 0,
+          "accept_rate": 0.0
+        },
+        {
+          "bucket": "2.5",
+          "total": 118,
+          "accepted": 0,
+          "accept_rate": 0.0
+        },
+        {
+          "bucket": "3.0",
+          "total": 320,
+          "accepted": 0,
+          "accept_rate": 0.0
+        },
+        {
+          "bucket": "3.5",
+          "total": 505,
+          "accepted": 1,
+          "accept_rate": 0.2
+        },
+        {
+          "bucket": "4.0",
+          "total": 954,
+          "accepted": 4,
+          "accept_rate": 0.4
+        },
+        {
+          "bucket": "4.5",
+          "total": 706,
+          "accepted": 5,
+          "accept_rate": 0.7
+        },
+        {
+          "bucket": "5.0",
+          "total": 1238,
+          "accepted": 67,
+          "accept_rate": 5.4
+        },
+        {
+          "bucket": "5.5",
+          "total": 755,
+          "accepted": 173,
+          "accept_rate": 22.9
+        },
+        {
+          "bucket": "6.0",
+          "total": 1189,
+          "accepted": 742,
+          "accept_rate": 62.4
+        },
+        {
+          "bucket": "6.5",
+          "total": 571,
+          "accepted": 502,
+          "accept_rate": 87.9
+        },
+        {
+          "bucket": "7.0",
+          "total": 460,
+          "accepted": 434,
+          "accept_rate": 94.3
+        },
+        {
+          "bucket": "7.5",
+          "total": 214,
+          "accepted": 211,
+          "accept_rate": 98.6
+        },
+        {
+          "bucket": "8.0",
+          "total": 100,
+          "accepted": 97,
+          "accept_rate": 97.0
+        },
+        {
+          "bucket": "8.5",
+          "total": 10,
+          "accepted": 10,
+          "accept_rate": 100.0
+        }
+      ]
+    },
+    "2025": {
+      "stats": {
+        "total_papers": 11400,
+        "accepted": 3682,
+        "rejected": 7718,
+        "accept_rate": 32.3,
+        "borderline_papers": 11007,
+        "borderline_accepted": 3584,
+        "borderline_accept_rate": 32.6
+      },
+      "archetypes": {
+        "contested_accept": 630,
+        "strong_accept": 1472,
+        "borderline_accept": 1580,
+        "contested_reject": 2353,
+        "clear_reject": 1719,
+        "borderline_reject": 3635,
+        "withdrawn_or_unknown": 11
+      },
+      "domains": [
+        {
+          "domain": "Multimodal & Vision",
+          "total": 2075,
+          "accepted": 654,
+          "rejected": 1421,
+          "accept_rate": 31.5,
+          "borderline_total": 2029,
+          "borderline_accept_rate": 31.7,
+          "avg_score": 5.15
+        },
+        {
+          "domain": "LLM & Alignment",
+          "total": 1330,
+          "accepted": 470,
+          "rejected": 860,
+          "accept_rate": 35.3,
+          "borderline_total": 1279,
+          "borderline_accept_rate": 35.3,
+          "avg_score": 5.27
+        },
+        {
+          "domain": "Trustworthy & Safety",
+          "total": 1270,
+          "accepted": 355,
+          "rejected": 915,
+          "accept_rate": 28.0,
+          "borderline_total": 1228,
+          "borderline_accept_rate": 28.6,
+          "avg_score": 5.05
+        },
+        {
+          "domain": "Theory & Optimization",
+          "total": 1195,
+          "accepted": 448,
+          "rejected": 747,
+          "accept_rate": 37.5,
+          "borderline_total": 1158,
+          "borderline_accept_rate": 37.2,
+          "avg_score": 5.35
+        },
+        {
+          "domain": "RL & Control",
+          "total": 1045,
+          "accepted": 354,
+          "rejected": 691,
+          "accept_rate": 33.9,
+          "borderline_total": 998,
+          "borderline_accept_rate": 34.4,
+          "avg_score": 5.19
+        },
+        {
+          "domain": "Science & Bio ML",
+          "total": 998,
+          "accepted": 317,
+          "rejected": 681,
+          "accept_rate": 31.8,
+          "borderline_total": 950,
+          "borderline_accept_rate": 32.1,
+          "avg_score": 5.07
+        },
+        {
+          "domain": "Generative & Diffusion",
+          "total": 949,
+          "accepted": 350,
+          "rejected": 599,
+          "accept_rate": 36.9,
+          "borderline_total": 918,
+          "borderline_accept_rate": 36.9,
+          "avg_score": 5.27
+        },
+        {
+          "domain": "Efficiency & Systems",
+          "total": 927,
+          "accepted": 292,
+          "rejected": 635,
+          "accept_rate": 31.5,
+          "borderline_total": 887,
+          "borderline_accept_rate": 32.1,
+          "avg_score": 5.12
+        },
+        {
+          "domain": "Graph & Geometric ML",
+          "total": 625,
+          "accepted": 177,
+          "rejected": 448,
+          "accept_rate": 28.3,
+          "borderline_total": 604,
+          "borderline_accept_rate": 28.5,
+          "avg_score": 5.07
+        },
+        {
+          "domain": "Agents & Reasoning",
+          "total": 512,
+          "accepted": 178,
+          "rejected": 334,
+          "accept_rate": 34.8,
+          "borderline_total": 498,
+          "borderline_accept_rate": 35.3,
+          "avg_score": 5.15
+        },
+        {
+          "domain": "Other ML",
+          "total": 474,
+          "accepted": 87,
+          "rejected": 387,
+          "accept_rate": 18.4,
+          "borderline_total": 458,
+          "borderline_accept_rate": 19.0,
+          "avg_score": 4.7
+        }
+      ],
+      "concerns": [
+        {
+          "tag": "weak_or_missing_baselines",
+          "label_zh": "基線模型偏弱或缺失",
+          "total": 7369,
+          "fatal_count": 1418,
+          "accepted": 2103,
+          "rejected": 5266,
+          "survival_rate": 28.5,
+          "examples": [
+            {
+              "paper_id": "58lbAsXCoZ",
+              "year": 2025,
+              "title": "Neural Fluid Simulation on Geometric Surfaces",
+              "accepted": true,
+              "avg_score": 6.25,
+              "summary_zh": "缺少足以釐清精度與資源取捨的比較：現有方法若獲得相同計算時間或較大記憶體，可能改善精度。",
+              "quote": "given the same computational time or with a larger memory footprint ... it's not clear whether existing methods could improve their accuracy"
+            },
+            {
+              "paper_id": "1qgZXeMTTU",
+              "year": 2025,
+              "title": "Coreset Spectral Clustering",
+              "accepted": true,
+              "avg_score": 6.6,
+              "summary_zh": "評審希望將快速 D² 取樣與其他具競爭力的快速取樣技術比較，以釐清建構 coreset 的效率優勢。",
+              "quote": "I believe that there are other, competitive fast sampling techniques and I was missing a comparison."
+            },
+            {
+              "paper_id": "5wxCQDtbMo",
+              "year": 2025,
+              "title": "GotenNet: Rethinking Efficient 3D Equivariant Graph Neural Networks",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "評審建議加入 SO3KRATES 的實驗結果，以方便與架構相近的方法直接比較。",
+              "quote": "The results of SO3KRATES should be added to the experimental results for easy comparison"
+            },
+            {
+              "paper_id": "6jjAYmppGQ",
+              "year": 2025,
+              "title": "BrainUICL: An Unsupervised Individual Continual Learning Framework for EEG Applications",
+              "accepted": true,
+              "avg_score": 5.5,
+              "summary_zh": "評審建議補充標準記憶取樣及處理 EEG 個體差異的方法作比較，以釐清緩衝區設計的實際價值。",
+              "quote": "compare the effectiveness of the proposed approach with standard memory sampling techniques, such as reservoir sampling"
+            }
+          ]
+        },
+        {
+          "tag": "missing_experiments_or_ablations",
+          "label_zh": "缺少消融或關鍵實驗",
+          "total": 7153,
+          "fatal_count": 1087,
+          "accepted": 2220,
+          "rejected": 4933,
+          "survival_rate": 31.0,
+          "examples": [
+            {
+              "paper_id": "1qgZXeMTTU",
+              "year": 2025,
+              "title": "Coreset Spectral Clustering",
+              "accepted": true,
+              "avg_score": 6.6,
+              "summary_zh": "實驗主要以 ARI 衡量，但未比較演算法直接優化且理論分析所聚焦的 NCUT 值，留下理論與實證之間的證據缺口。",
+              "quote": "why is there no comparison of the NCUT values that were obtained in the experiments?"
+            },
+            {
+              "paper_id": "GtpubstM1D",
+              "year": 2025,
+              "title": "Advancing Mathematical Reasoning in Language Models: The Impact of Problem-Solving Data, Data Synthesis Methods, and Training Stages",
+              "accepted": true,
+              "avg_score": 5.71,
+              "summary_zh": "評審建議測試更極端的資料混合比例，包括完全使用解題資料，以釐清最佳配比。",
+              "quote": "have you tried ablating the percentage of the math mixture to extremes like 2:8, 1:9 or even complete problem solving data."
+            },
+            {
+              "paper_id": "IHp3vOVQO2",
+              "year": 2025,
+              "title": "Do LLMs estimate uncertainty well in instruction-following?",
+              "accepted": true,
+              "avg_score": 5.75,
+              "summary_zh": "評審建議測試貪婪解碼以外的推論方式，並探索線性 probing 以外利用內部狀態的方法。",
+              "quote": "I strongly suggest trying more inference methods other than greedy, e.g. setting temperature, beam search, etc."
+            },
+            {
+              "paper_id": "JY6P45sFDS",
+              "year": 2025,
+              "title": "The Directionality of Optimization Trajectories in Neural Networks",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "動量與權重衰減的設定過少，且缺少損失曲線，使人難以判斷方向穩定性與訓練表現的關係。",
+              "quote": "it's a bit difficult to make claims about the importance or role of hyperparameters like momentum or weight decay with only two settings"
+            }
+          ]
+        },
+        {
+          "tag": "generalization_or_dataset_scope",
+          "label_zh": "資料集覆蓋或泛化能力不足",
+          "total": 6943,
+          "fatal_count": 924,
+          "accepted": 2460,
+          "rejected": 4483,
+          "survival_rate": 35.4,
+          "examples": [
+            {
+              "paper_id": "58lbAsXCoZ",
+              "year": 2025,
+              "title": "Neural Fluid Simulation on Geometric Surfaces",
+              "accepted": true,
+              "avg_score": 6.25,
+              "summary_zh": "展示案例相對簡單，尚不清楚方法能否處理其他表面流體模擬研究所展示的複雜場景。",
+              "quote": "The examples presented in the paper are relatively simple."
+            },
+            {
+              "paper_id": "E77uvbOTtp",
+              "year": 2025,
+              "title": "CFG++: Manifold-constrained Classifier Free Guidance for Diffusion Models",
+              "accepted": true,
+              "avg_score": 5.25,
+              "summary_zh": "一位評審認為評估集中於特定資料集或任務，建議拓展基準以支撐泛化主張。",
+              "quote": "The evaluation primarily focuses on specific datasets or tasks."
+            },
+            {
+              "paper_id": "FPBce2P1er",
+              "year": 2025,
+              "title": "When does compositional structure yield compositional generalization? A kernel theory.",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "理論依賴完美解糾纏表示，而解糾纏只是更廣泛組合式表示的一種，限制了結果的適用範圍。",
+              "quote": "The assumption that perfect disentangled representations are achievable harms the applicability of the paper’s results."
+            },
+            {
+              "paper_id": "GtpubstM1D",
+              "year": 2025,
+              "title": "Advancing Mathematical Reasoning in Language Models: The Impact of Problem-Solving Data, Data Synthesis Methods, and Training Stages",
+              "accepted": true,
+              "avg_score": 5.71,
+              "summary_zh": "實驗主要聚焦中型數學模型；方法對更大模型及其他推理領域的適用性仍不明。",
+              "quote": "leaves a significant gap in understanding how the proposed methods perform and scale with larger language models."
+            }
+          ]
+        },
+        {
+          "tag": "limited_novelty_or_incremental",
+          "label_zh": "創新性受質疑／偏漸進式",
+          "total": 6180,
+          "fatal_count": 1825,
+          "accepted": 1579,
+          "rejected": 4601,
+          "survival_rate": 25.6,
+          "examples": [
+            {
+              "paper_id": "58lbAsXCoZ",
+              "year": 2025,
+              "title": "Neural Fluid Simulation on Geometric Surfaces",
+              "accepted": true,
+              "avg_score": 6.25,
+              "summary_zh": "一名評審認為部分理論證明是外微分幾何領域已知結果，並質疑相對既有 Closest Point Exterior Calculus 的動機。",
+              "quote": "mathematical proofs that are known by the exterior calculus community"
+            },
+            {
+              "paper_id": "1qgZXeMTTU",
+              "year": 2025,
+              "title": "Coreset Spectral Clustering",
+              "accepted": true,
+              "avg_score": 6.6,
+              "summary_zh": "負評認為方法高度依賴 Jiang 等人的既有工作，稀疏性帶來的加速與定理皆屬直接推論；但其他評審及領域主席認為演算法與連結仍具新意。",
+              "quote": "The proposed method highly depends on the former work [Jiang et al. ML' 24]. And their claimed improvements seems trivial."
+            },
+            {
+              "paper_id": "4AuyYxt7A2",
+              "year": 2025,
+              "title": "Training-Free Message Passing for Learning on Hypergraphs",
+              "accepted": true,
+              "avg_score": 6.5,
+              "summary_zh": "評審對新穎性分歧明顯：方法與既有解耦式 GNN 架構相似，主要爭議在於將此思路移至超圖是否構成足夠貢獻。",
+              "quote": "Some reviewers pointed out notable similarities between the proposed model and decoupled GNN architectures"
+            },
+            {
+              "paper_id": "5wxCQDtbMo",
+              "year": 2025,
+              "title": "GotenNet: Rethinking Efficient 3D Equivariant Graph Neural Networks",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "需清楚定位與 SO3KRATES、HEGNN 等工作的關係：核心公式等價，但評審認為屬合理的同期發現，仍肯定原創性。",
+              "quote": "Although the core formulas of these three works are equivalent, their publication dates are close together"
+            }
+          ]
+        },
+        {
+          "tag": "theoretical_or_methodological_flaw",
+          "label_zh": "理論證明或方法設計漏洞",
+          "total": 6174,
+          "fatal_count": 1636,
+          "accepted": 1899,
+          "rejected": 4275,
+          "survival_rate": 30.8,
+          "examples": [
+            {
+              "paper_id": "41WIgfdd5o",
+              "year": 2025,
+              "title": "Learning a Fast Mixing Exogenous Block MDP using a Single Trajectory",
+              "accepted": true,
+              "avg_score": 6.25,
+              "summary_zh": "演算法依賴確定性的可控狀態動態、可達性與外生過程的混合條件；這些假設支撐循環採樣，但可能限制實際適用性。",
+              "quote": "assuming deterministic dynamics and bounded mixing time seems restrictive, and possibly does not capture many practical setting."
+            },
+            {
+              "paper_id": "4AuyYxt7A2",
+              "year": 2025,
+              "title": "Training-Free Message Passing for Learning on Hypergraphs",
+              "accepted": true,
+              "avg_score": 6.5,
+              "summary_zh": "命題 3.2 證明存在符合性質的團展開，但實作採固定展開；兩者的關聯尚不清楚，影響理論能否支持實際方法。",
+              "quote": "To what extent does this chosen clique expansion align with the one referenced in Proposition 3.2?"
+            },
+            {
+              "paper_id": "E77uvbOTtp",
+              "year": 2025,
+              "title": "CFG++: Manifold-constrained Classifier Free Guidance for Diffusion Models",
+              "accepted": true,
+              "avg_score": 5.25,
+              "summary_zh": "流形約束與離流形現象的理論依據仍受質疑：評審要求更嚴謹地說明 CFG++ 的作用機制及其效益。",
+              "quote": "The theoretical underpinnings could be further strengthened."
+            },
+            {
+              "paper_id": "FPBce2P1er",
+              "year": 2025,
+              "title": "When does compositional structure yield compositional generalization? A kernel theory.",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "核模型的理論設定與實際深度神經網路之間存在落差；實證支持並不等於理論直接涵蓋一般深度網路。",
+              "quote": "There is a gap between the simple models the theory describes and actual DNNs."
+            }
+          ]
+        },
+        {
+          "tag": "overclaiming_or_unsupported_claims",
+          "label_zh": "宣稱過度／證據不足",
+          "total": 3356,
+          "fatal_count": 318,
+          "accepted": 1004,
+          "rejected": 2352,
+          "survival_rate": 29.9,
+          "examples": [
+            {
+              "paper_id": "1qgZXeMTTU",
+              "year": 2025,
+              "title": "Coreset Spectral Clustering",
+              "accepted": true,
+              "avg_score": 6.6,
+              "summary_zh": "一位評審指出附錄中方法並非總有最佳 ARI，且某圖的基線更快；這些反例及相對基線的 ARI 優勢缺少解釋。",
+              "quote": "the proposed method does not obtain the best ARI; Figure 7 also shows that the green baseline is actually faster."
+            },
+            {
+              "paper_id": "FPBce2P1er",
+              "year": 2025,
+              "title": "When does compositional structure yield compositional generalization? A kernel theory.",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "以組合式表示概括解糾纏表示，可能讓讀者誤以為理論涵蓋其他組合式結構。",
+              "quote": "disentanglement is likely just one particular special case of compositional representations."
+            },
+            {
+              "paper_id": "INyi7qUdjZ",
+              "year": 2025,
+              "title": "Differential learning kinetics govern the transition from memorization to generalization during in-context learning",
+              "accepted": true,
+              "avg_score": 7.25,
+              "summary_zh": "評審指出圖 A.3 不足以支撐冪律延伸至 K=10^5 的主張，要求削弱論斷或補充模擬。",
+              "quote": "The claim that $c\\_1(t)$ has a power-law up to $K=10^5$ is not supported by Fig. A.3."
+            },
+            {
+              "paper_id": "JY6P45sFDS",
+              "year": 2025,
+              "title": "The Directionality of Optimization Trajectories in Neural Networks",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "審稿人質疑定性觀察與新複雜度指標不足以支撐廣泛結論，尤其是方向冗餘和凍結參數效益之間的聯繫。",
+              "quote": "the reliance on qualitative observations calls the generality of the findings into question"
+            }
+          ]
+        },
+        {
+          "tag": "scalability_or_compute_overhead",
+          "label_zh": "擴展性或算力開銷過高",
+          "total": 2866,
+          "fatal_count": 185,
+          "accepted": 1201,
+          "rejected": 1665,
+          "survival_rate": 41.9,
+          "examples": [
+            {
+              "paper_id": "58lbAsXCoZ",
+              "year": 2025,
+              "title": "Neural Fluid Simulation on Geometric Surfaces",
+              "accepted": true,
+              "avg_score": 6.25,
+              "summary_zh": "迭代最佳化耗時甚高，限制實用性；主席亦質疑在相同計算時間下，既有方法能否達到相近精度。",
+              "quote": "the computational time cost is very high, which limits its practical applications."
+            },
+            {
+              "paper_id": "41WIgfdd5o",
+              "year": 2025,
+              "title": "Learning a Fast Mixing Exogenous Block MDP using a Single Trajectory",
+              "accepted": true,
+              "avg_score": 6.25,
+              "summary_zh": "儘管樣本複雜度為多項式，模擬仍需要數百萬筆樣本；最優分類 oracle 的計算成本也受到質疑。",
+              "quote": "the numerical simulations show that a substantial number of samples (millions) are required."
+            },
+            {
+              "paper_id": "4AuyYxt7A2",
+              "year": 2025,
+              "title": "Training-Free Message Passing for Learning on Hypergraphs",
+              "accepted": true,
+              "avg_score": 6.5,
+              "summary_zh": "僅比較訓練時間不足以證明整體效率；評審要求報告一次性訊息傳遞運算子的預處理成本。",
+              "quote": "Although the message passing operator incurs a one-time computation cost, the time required for this process should be reported."
+            },
+            {
+              "paper_id": "E77uvbOTtp",
+              "year": 2025,
+              "title": "CFG++: Manifold-constrained Classifier Free Guidance for Diffusion Models",
+              "accepted": true,
+              "avg_score": 5.25,
+              "summary_zh": "評審希望釐清方法在較大模型上的可擴展性，以及可能的計算成本。",
+              "quote": "The paper does not address how CFG++ scales with increasing model size or complexity."
+            }
+          ]
+        },
+        {
+          "tag": "clarity_writing_or_presentation",
+          "label_zh": "寫作清晰度與表達結構問題",
+          "total": 2678,
+          "fatal_count": 239,
+          "accepted": 1027,
+          "rejected": 1651,
+          "survival_rate": 38.3,
+          "examples": [
+            {
+              "paper_id": "41WIgfdd5o",
+              "year": 2025,
+              "title": "Learning a Fast Mixing Exogenous Block MDP using a Single Trajectory",
+              "accepted": true,
+              "avg_score": 6.25,
+              "summary_zh": "一位審稿人認為演算法字體違反投稿規範，因而建議直接拒稿；這是與技術評價分離的爭議。",
+              "quote": "The authors violated the instructions and reduced the font size substantially for Algorithm 1 and 2."
+            },
+            {
+              "paper_id": "5wxCQDtbMo",
+              "year": 2025,
+              "title": "GotenNet: Rethinking Efficient 3D Equivariant Graph Neural Networks",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "初稿的表述、數學定義與符號嚴重妨礙理解；球諧初始化也缺少清楚的公式。這是評審最初給低分的主要原因。",
+              "quote": "the terrible presentation of this version is totally unworthy of such an achievement."
+            },
+            {
+              "paper_id": "6jjAYmppGQ",
+              "year": 2025,
+              "title": "BrainUICL: An Unsupervised Individual Continual Learning Framework for EEG Applications",
+              "accepted": true,
+              "avg_score": 5.5,
+              "summary_zh": "緩衝區樣本選擇與 KL 懲罰項的施用頻率和權重缺乏清楚說明；偽標籤信心閾值亦受到質疑。",
+              "quote": "The KL-based penalty term needs further clarification, in particular why it is only applied in every second epoch"
+            },
+            {
+              "paper_id": "FPBce2P1er",
+              "year": 2025,
+              "title": "When does compositional structure yield compositional generalization? A kernel theory.",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "論文過於密集，且任務、輸入與表示等概念的使用不夠清楚，增加理解理論範圍的難度。",
+              "quote": "The paper is too dense to read and the presentation could be improved."
+            }
+          ]
+        },
+        {
+          "tag": "reproducibility_or_hyperparameters",
+          "label_zh": "可重現性或超參數敏感",
+          "total": 1579,
+          "fatal_count": 65,
+          "accepted": 623,
+          "rejected": 956,
+          "survival_rate": 39.5,
+          "examples": [
+            {
+              "paper_id": "41WIgfdd5o",
+              "year": 2025,
+              "title": "Learning a Fast Mixing Exogenous Block MDP using a Single Trajectory",
+              "accepted": true,
+              "avg_score": 6.25,
+              "summary_zh": "審稿人質疑一般情境下如何選擇包含真實解碼器的假設類別，以及如何取得未知外生動態的混合時間上界。",
+              "quote": "it does not seem to specify how to choose this hypothesis class."
+            },
+            {
+              "paper_id": "4AuyYxt7A2",
+              "year": 2025,
+              "title": "Training-Free Message Passing for Learning on Hypergraphs",
+              "accepted": true,
+              "avg_score": 6.5,
+              "summary_zh": "評審質疑超參數搜尋程序與公平性，並根據匿名程式碼懷疑曾以測試集選參；此為疑慮，並非已證實的違規。",
+              "quote": "it appears that the optimal hyperparameters were selected based on performance on the test set rather than the validation set."
+            },
+            {
+              "paper_id": "5wxCQDtbMo",
+              "year": 2025,
+              "title": "GotenNet: Rethinking Efficient 3D Equivariant Graph Neural Networks",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "較高階 steerable features 等實驗超參數仍有待釐清，但評審認為這些問題不影響論文價值。",
+              "quote": "The remaining questions, primarily related to experimental hyperparameters (e.g. higher-degree steerable features)"
+            },
+            {
+              "paper_id": "6jjAYmppGQ",
+              "year": 2025,
+              "title": "BrainUICL: An Unsupervised Individual Continual Learning Framework for EEG Applications",
+              "accepted": true,
+              "avg_score": 5.5,
+              "summary_zh": "資料集切分、受試者順序及結果平均方式不夠清楚，影響對實驗穩健性與可重現性的判斷。",
+              "quote": "How the datasets are divided into source, target and test sets is unclear."
+            }
+          ]
+        },
+        {
+          "tag": "ethics_safety_or_limitations",
+          "label_zh": "倫理安全或限制揭露不足",
+          "total": 230,
+          "fatal_count": 23,
+          "accepted": 117,
+          "rejected": 113,
+          "survival_rate": 50.9,
+          "examples": [
+            {
+              "paper_id": "t9U3LW7JVX",
+              "year": 2025,
+              "title": "Automated Design of Agentic Systems",
+              "accepted": true,
+              "avg_score": 6.0,
+              "summary_zh": "任意 Python 程式碼可能產生惡意或自我複製的代理；論文中的安全討論不足，未充分說明防護措施。",
+              "quote": "the current writing in the paper on safety is insufficient"
+            },
+            {
+              "paper_id": "0T49QbSOho",
+              "year": 2025,
+              "title": "Regret-Optimal List Replicable Bandit Learning: Matching Upper and Lower Bounds",
+              "accepted": true,
+              "avg_score": 6.25,
+              "summary_zh": "安全關鍵應用的動機受到質疑：即使高機率下可能軌跡數有限，若不知道問題實例，仍無法預先得知這些軌跡。",
+              "quote": "these possible traces cannot be known without exact knowledge of the problem instance"
+            },
+            {
+              "paper_id": "0iscEAo2xB",
+              "year": 2025,
+              "title": "Comparing Targeting Strategies for Maximizing Social Welfare with Limited Resources",
+              "accepted": true,
+              "avg_score": 6.75,
+              "summary_zh": "評審質疑 TUP 資料集中以支出增加作為結果指標的規範性假設，並詢問是否優先協助基準支出較低者更合適。",
+              "quote": "It seems there’s an implicit assumption that individuals who show a larger increase in expenditure are more deserving of intervention."
+            },
+            {
+              "paper_id": "2G021ZqUEZ",
+              "year": 2025,
+              "title": "From Commands to Prompts: LLM-based Semantic File System for AIOS",
+              "accepted": true,
+              "avg_score": 5.25,
+              "summary_zh": "LLM 存取個人檔案時的隱私保護、存取限制與安全機制尚不充分，錄取時仍被列為未解問題。",
+              "quote": "Are there guardrails in place to restrict the LLMs to scanning through the personal data?"
+            }
+          ]
+        }
+      ],
+      "strategies": [
+        {
+          "tag": "added_new_baseline_comparison",
+          "label_zh": "補齊強基線對比實驗",
+          "total": 7799,
+          "accepted": 2088,
+          "rejected": 5711,
+          "accept_rate": 26.8,
+          "borderline_total": 7520,
+          "borderline_accept_rate": 27.3
+        },
+        {
+          "tag": "added_targeted_ablation",
+          "label_zh": "補做針對性消融實驗",
+          "total": 7552,
+          "accepted": 2160,
+          "rejected": 5392,
+          "accept_rate": 28.6,
+          "borderline_total": 7284,
+          "borderline_accept_rate": 28.9
+        },
+        {
+          "tag": "added_new_dataset_or_scale_eval",
+          "label_zh": "擴增資料集或大尺度驗證",
+          "total": 6004,
+          "accepted": 1890,
+          "rejected": 4114,
+          "accept_rate": 31.5,
+          "borderline_total": 5780,
+          "borderline_accept_rate": 31.8
+        },
+        {
+          "tag": "clarified_novelty_and_positioning",
+          "label_zh": "釐清核心貢獻與文獻定位",
+          "total": 4823,
+          "accepted": 1535,
+          "rejected": 3288,
+          "accept_rate": 31.8,
+          "borderline_total": 4678,
+          "borderline_accept_rate": 32.2
+        },
+        {
+          "tag": "strengthened_theoretical_proof_or_analysis",
+          "label_zh": "強化理論推導與嚴謹分析",
+          "total": 3367,
+          "accepted": 1051,
+          "rejected": 2316,
+          "accept_rate": 31.2,
+          "borderline_total": 3258,
+          "borderline_accept_rate": 31.1
+        },
+        {
+          "tag": "rewrote_and_improved_clarity",
+          "label_zh": "重寫結構並修正敘述模糊處",
+          "total": 1704,
+          "accepted": 885,
+          "rejected": 819,
+          "accept_rate": 51.9,
+          "borderline_total": 1645,
+          "borderline_accept_rate": 51.7
+        },
+        {
+          "tag": "moderated_claims_and_added_limitations",
+          "label_zh": "適度收斂主張並坦誠侷限",
+          "total": 1582,
+          "accepted": 764,
+          "rejected": 818,
+          "accept_rate": 48.3,
+          "borderline_total": 1529,
+          "borderline_accept_rate": 48.2
+        },
+        {
+          "tag": "addressed_compute_or_efficiency_concern",
+          "label_zh": "補充效率與算力開銷實測",
+          "total": 1270,
+          "accepted": 584,
+          "rejected": 686,
+          "accept_rate": 46.0,
+          "borderline_total": 1231,
+          "borderline_accept_rate": 46.0
+        },
+        {
+          "tag": "insufficient_or_evasive_response",
+          "label_zh": "回應避重就輕或未補關鍵證據",
+          "total": 3,
+          "accepted": 0,
+          "rejected": 3,
+          "accept_rate": 0.0,
+          "borderline_total": 3,
+          "borderline_accept_rate": 0.0
+        },
+        {
+          "tag": "none_visible",
+          "label_zh": "未見顯著返修槓桿",
+          "total": 2,
+          "accepted": 1,
+          "rejected": 1,
+          "accept_rate": 50.0,
+          "borderline_total": 2,
+          "borderline_accept_rate": 50.0
+        }
+      ],
+      "score_curve": [
+        {
+          "bucket": "1.0",
+          "total": 6,
+          "accepted": 0,
+          "accept_rate": 0.0
+        },
+        {
+          "bucket": "1.5",
+          "total": 18,
+          "accepted": 0,
+          "accept_rate": 0.0
+        },
+        {
+          "bucket": "2.0",
+          "total": 54,
+          "accepted": 0,
+          "accept_rate": 0.0
+        },
+        {
+          "bucket": "2.5",
+          "total": 179,
+          "accepted": 0,
+          "accept_rate": 0.0
+        },
+        {
+          "bucket": "3.0",
+          "total": 511,
+          "accepted": 0,
+          "accept_rate": 0.0
+        },
+        {
+          "bucket": "3.5",
+          "total": 789,
+          "accepted": 0,
+          "accept_rate": 0.0
+        },
+        {
+          "bucket": "4.0",
+          "total": 1570,
+          "accepted": 9,
+          "accept_rate": 0.6
+        },
+        {
+          "bucket": "4.5",
+          "total": 1009,
+          "accepted": 8,
+          "accept_rate": 0.8
+        },
+        {
+          "bucket": "5.0",
+          "total": 1974,
+          "accepted": 117,
+          "accept_rate": 5.9
+        },
+        {
+          "bucket": "5.5",
+          "total": 1080,
+          "accepted": 199,
+          "accept_rate": 18.4
+        },
+        {
+          "bucket": "6.0",
+          "total": 2093,
+          "accepted": 1337,
+          "accept_rate": 63.9
+        },
+        {
+          "bucket": "6.5",
+          "total": 880,
+          "accepted": 820,
+          "accept_rate": 93.2
+        },
+        {
+          "bucket": "7.0",
+          "total": 758,
+          "accepted": 718,
+          "accept_rate": 94.7
+        },
+        {
+          "bucket": "7.5",
+          "total": 337,
+          "accepted": 332,
+          "accept_rate": 98.5
+        },
+        {
+          "bucket": "8.0",
+          "total": 123,
+          "accepted": 123,
+          "accept_rate": 100.0
+        },
+        {
+          "bucket": "8.5",
+          "total": 10,
+          "accepted": 10,
+          "accept_rate": 100.0
+        },
+        {
+          "bucket": "9.0",
+          "total": 7,
+          "accepted": 7,
+          "accept_rate": 100.0
+        }
+      ]
+    }
+  },
+  "yoy_report": {
+    "headline_zh": "ICLR 2024–2025：18,593 篇論文揭示的四個反直覺趨勢",
+    "headline_en": "ICLR 2024–2025: Four counterintuitive trends across 18,593 papers",
+    "takeaways": [
+      {
+        "metric": "total_papers; accepted; accept_rate",
+        "title_zh": "投稿激增，錄取率反而上升",
+        "title_en": "Submissions surged, yet acceptance rose",
+        "body_zh": "投稿量從 7,193 篇增至 11,400 篇，但錄取量也從 2,247 篇增至 3,682 篇；整體錄取率因此從 31.2% 升至 32.3%。",
+        "body_en": "Submissions rose from 7,193 to 11,400, but acceptances also grew from 2,247 to 3,682. The overall acceptance rate increased from 31.2% to 32.3%."
+      },
+      {
+        "metric": "LLM & Alignment; Trustworthy & Safety",
+        "title_zh": "熱門領域擴張，錄取率卻走低",
+        "title_en": "A booming field became less selective only in volume",
+        "body_zh": "LLM 與對齊領域投稿從 551 篇增至 1,330 篇，錄取量從 219 篇增至 470 篇，但錄取率從 39.7% 降至 35.3%。同期，可信任與安全領域的錄取率則從 24.9% 升至 28.0%。",
+        "body_en": "LLM & Alignment submissions grew from 551 to 1,330 and acceptances from 219 to 470, yet its acceptance rate fell from 39.7% to 35.3%. Trustworthy & Safety moved in the opposite direction, from 24.9% to 28.0%."
+      },
+      {
+        "metric": "generalization_or_dataset_scope; limited_novelty_or_incremental",
+        "title_zh": "泛化能力受質疑，錄取率仍高於整體",
+        "title_en": "A generalization concern did not mean below-average acceptance",
+        "body_zh": "被指出資料集覆蓋或泛化能力不足的論文，錄取率在 2024 年為 34.3%、2025 年為 35.4%，均高於各年整體的 31.2% 與 32.3%。相較之下，被質疑創新性的論文錄取率分別為 25.2% 與 25.6%；這些數據呈現關聯，不能證明疑慮造成錄取結果。",
+        "body_en": "Papers flagged for dataset scope or generalization had acceptance rates of 34.3% in 2024 and 35.4% in 2025, above the respective overall rates of 31.2% and 32.3%. For papers flagged for limited novelty, the rates were 25.2% and 25.6%. These associations do not establish causation."
+      },
+      {
+        "metric": "Other ML",
+        "title_zh": "整體擴招之際，其他機器學習類別錄取量反降",
+        "title_en": "One catch-all category lost acceptances amid overall expansion",
+        "body_zh": "其他機器學習類別的投稿從 397 篇增至 474 篇，錄取量卻從 98 篇降至 87 篇，錄取率從 24.7% 降至 18.4%；同期整體錄取量則從 2,247 篇增至 3,682 篇。",
+        "body_en": "Other ML submissions rose from 397 to 474, but acceptances fell from 98 to 87 and the acceptance rate dropped from 24.7% to 18.4%. Overall acceptances rose from 2,247 to 3,682 over the same period."
+      }
+    ]
+  }
+}
