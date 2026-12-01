@@ -1,54 +1,25 @@
-# 我花 US$73.12 拆完 ICLR 2024＋2025 雙屆全會 18,593 篇真實審稿與錄取結果，看見了這 4 個反直覺真相
+# RebuttalAtlas · 发布文案 / Launch copy
 
-每次到了頂會 Rebuttal 期間，大家最焦慮的問題幾乎都一樣：
-- AI 論文投稿暴增之後，到底哪些賽道還在吃紅利、哪些賽道已經開始內捲掉率？
-- 我的均分卡在 `5.5` 或 `6.0`，到底有多大機會靠 7 天 Rebuttal 翻盤？
-- 評審批評「創新性不足」、「缺少基線」、「缺少消融」、「寫作不清」，哪一種最致命、哪一種最容易救回來？
+## 中文
 
-於是我把公開的 **ICLR 2024（7,404 篇）＋ ICLR 2025（11,672 篇，附帶 8,726 篇真實 Area Chair Metareview）雙屆全會審稿資料**全部拉下來，用 OpenAI `gpt-6.1-terra` 5 折 Batch API 做了全量結構化拆解，最終成功建檔 **18,593 篇真實論文（解析率 99.04%）**，總花費 **US$73.12**，做成零伺服器成本、支援 `繁 | 简 | EN` 三語與 `2024 vs. 2025` 跨年切換的開源靜態實證庫：**「返修翻盤圖譜 · RebuttalAtlas」**。
+**在 ICLR 的公开评审里，找到和自己遇到过同一种质疑的论文**
 
-每一篇分析都附帶**評審原始引句（Verbatim Quote）**與 **OpenReview 原始討論串連結**，絕不空口說白話。
+如果评审只留下一句「基线不够强」，可以先看看类似论文的原始讨论。RebuttalAtlas 收录了 ICLR 2024 和 2025 的 18,593 篇论文样本，能按评分、领域和审稿意见筛选，每篇都能点回 OpenReview。
 
----
+试试默认分组。评审给出 5、5、6、6 分，均分为 5.5。选中 LLM & Alignment 和「基线偏弱或缺失」后，有 157 篇历史案例能核对录取或拒稿，其中 28 篇录取。点进这 28 篇，能看到每篇的原始分数，再打开论坛读上下文。
 
-## 拆完 18,593 篇雙屆全會審稿後，最震撼的 4 個實證發現
+全站有 14,189 篇能交叉核对录取或拒稿。撤稿和桌拒单独列出。领域与意见标签来自模型，历史比例只能描述这批样本，无法估计某篇论文靠答辩翻盘的机会。
 
-1. **LLM 與 Agents 投稿一年暴增逾 130%，但「LLM 錄取紅利」已開始回落，`Theory` 逆勢登頂！**
-   全會有效拆解量一年內由 **7,193 篇暴增至 11,400 篇（+58.5%）**，整體錄取率維持穩定（`31.2%` → `32.3%`），但各賽道出現劇烈板塊移動：
-   - **`LLM & Alignment`**：一年投稿量暴增 **+141.4%**（551 → 1,330 篇），錄取率卻從 **39.7% 驟降至 35.3%（-4.4 個百分點）**——紅海湧入效應立竿見影。
-   - **`Agents & Reasoning`**：投稿量暴增 **+130.6%**（222 → 512 篇），錄取率微降至 **34.8%**。
-   - **`Science & Bio ML`**：投稿量幾乎翻倍 **+97.2%**（506 → 998 篇），錄取率反而逆勢上升（29.8% → **31.8%**）。
-   - **`Theory & Optimization`**：在 ICLR 2025 以 **37.5%** 錄取率反超 LLM 與 Diffusion，躍居全會錄取率第一！
+[查看 RebuttalAtlas](https://davidlee1115.github.io/rebuttal-atlas/)
 
-2. **`5.5 → 6.0` 是跨兩屆完全不變的生死懸崖**
-   在 18,593 篇大樣本下，均分 `5.0` 的錄取率僅約 **5%**、`5.5` 約 **23%**，而一跨過 `6.0` 立刻躍升至 **62%+**、`6.5` 高達 **88%**——邊緣區間只要在 Rebuttal 把一位評審拉高 1–2 分，上岸機率直接翻 3 倍。
+## English
 
-3. **十大致命審稿批評跨兩年高度一致：「創新性受質疑」殺傷力連莊第一**
-   - 出現次數第一名是 **「基線模型偏弱或缺失」**（兩屆合計 **11,902 篇**，存活率約 **28%**）與 **「缺少消融或關鍵實驗」**（合計 **11,539 篇**，存活率約 **30.7%**）。
-   - 但真正被判為致命主因（Fatal Flaw）最多、存活率最低的連兩年都是 **「創新性受質疑／偏漸進式」**（兩屆致命次數 **2,920 次**，存活率僅 **25.2% / 25.6%**）——單靠文字辯解幾乎無效，必須給出無法取代的差異化實驗證據。
+**Find ICLR papers that faced the same reviewer concern**
 
-4. **7 天 Rebuttal 視窗內，最容易翻盤的三個槓桿**
-   實證顯示，當評審核心爭議集中在 **補充效率與算力開銷實測**、**重寫結構改善清晰度**、**適度收斂主張並坦誠侷限** 時，最終錄取率高達 **43%–44%**，遠高於陷入龐大新基線補跑（27%–28%）。
+A reviewer asks for stronger baselines. Which papers received a similar comment, and what did their reviewers actually say? RebuttalAtlas lets you browse 18,593 sampled ICLR 2024–2025 papers by score, domain and concern. Each case links to its OpenReview discussion.
 
----
+Try the default calculator group. Scores of 5, 5, 6 and 6 give a mean of 5.5. Select LLM & Alignment and Weak or Missing Baselines. Of 157 matching papers with a corroborated decision, 28 were accepted. One click takes you to those 28 papers, including their individual scores and original forums.
 
-## 這個開源情報站裡有什麼？
+Across the archive, 14,189 papers have a corroborated accept or reject decision. Withdrawals and desk rejects are counted separately. Domains and concerns are model annotations. The figures describe historical cases and cannot tell you how a rebuttal would change a submission’s outcome.
 
-- **`2024+2025 | ICLR 2025 | ICLR 2024` 一鍵切換＋「2024 vs. 2025 跨年劇變」專屬對照頁**。
-- **分數懸崖曲線、11 大子領域錄取榜、十大致命雷區排行（附原文引證）與返修翻盤槓桿矩陣**。
-- **18,593 篇全量實證案例檢索（按年份分片懶載入、中英雙語）**：支援領域、批評類型、結果與關鍵字篩檢，每篇附 OpenReview 原討論串連結與可執行返修建議。
-- **無縫銜接 `RebuttalDiff`**：看完歷史翻盤案例後，可直接搭配本系列的 `RebuttalDiff` 檢查自己的原稿／修訂稿字詞級紅綠 Diff 與防漏答。
-
----
-
-## 成本透明公開（18,593 篇合計 US$73.12，每篇僅 US$0.00393）
-
-| 階段 | 範圍與方式 | 實際花費 |
-| :--- | :--- | ---: |
-| ICLR 2024（7,404 篇）＋ICLR 2025（11,672 篇）下載與正規化 | HuggingFace 公開資料集（Parquet＋API） | US$0.00 |
-| ICLR 2024 全會 7,193 篇雙語結構化拆解 | `gpt-6.1-terra` 5 折 Batch API（3 批）＋5 篇實測 | US$27.82 |
-| ICLR 2025 全會 11,400 篇雙語結構化拆解（含 AC Metareview） | `gpt-6.1-terra` 5 折 Batch API（12 批） | US$45.30 |
-| **合計** | **18,593 篇跨兩屆全會實證檔案庫** | **US$73.12** |
-
-> 線上體驗：https://davidlee1115.github.io/rebuttal-atlas/  
-> 開源倉庫：https://github.com/DavidLee1115/rebuttal-atlas
+[Explore RebuttalAtlas](https://davidlee1115.github.io/rebuttal-atlas/)
